@@ -286,7 +286,7 @@ const C={
   78:{a:GMC,t:"Food",d:"1972",m:"16mm film on HD video, black and white, sound, 43:00",note:"New, loan to request from Electronic Arts Intermix. Camera and sound: Robert Frank, Suzanne Harris, Gordon Matta-Clark, Danny Seymour. The group’s restaurant, and the only sound in the cycle",video:"",W:32,H:18,views:[{cap:"Still"}]},
   79:{fr:"none",a:"Sharon Zukin",t:"Loft Living: Culture and Capital in Urban Change",d:"1982",m:"Book, reading copy",note:"The counter-voice: artists’ lofts as the first stage of SoHo’s conversion into the neighbourhood it is now",W:6,H:9},
   80:{fr:"none",a:"Rosalyn Deutsche",t:"Evictions: Art and Spatial Politics",d:"1996",m:"Book, reading copy",note:"Asks what art does when it takes the city, and eviction, as its subject. Beside Blackwell’s Evicted",W:7,H:9},
-  81:{fr:"none",a:"Brian Wallis, ed.",t:"If You Lived Here: The City in Art, Theory, and Social Activism. A Project by Martha Rosler",d:"1991",m:"Book, reading copy",note:"Rosler’s 1989 Dia project on housing and homelessness, made with the people it was about",W:7,H:9},
+  81:{cut:1,fr:"none",a:"Brian Wallis, ed.",t:"If You Lived Here: The City in Art, Theory, and Social Activism. A Project by Martha Rosler",d:"1991",m:"Book, reading copy",note:"Rosler’s 1989 Dia project on housing and homelessness, made with the people it was about",W:7,H:9},
 
   "i-title":{intro:1,fr:"none",t:"The Afterlives of the Cut: Anarchitecture and Its Legacies",m:"Exhibition title, in a white field cut out of the handwriting. Franklin Gothic Demi and Book",s:"Centred on the wall at eye level"},
   "i-vis":{intro:1,a:"Anarchitecture",t:"The list of mutations of the word, from the group’s pages in Flash Art, nos. 46–47, June 1974, p. 70",m:"The handwritten list, enlarged and repeated over the whole face, floor to ceiling. AN ARCHITECTURE in full black, every other line in grey",s:"Each repeat about 58 × 32 in., handwriting about 2 in. high",note:"Mock-up from the web scan of the spread. A print needs a proper scan of the page"}
@@ -354,8 +354,8 @@ function L105N(){ // the property wall, 26 ft, from the west end
   return [{k:42,kind:"monitor",x:15,b:52,w:30,h:18},
     {k:40,...(()=>{const [w,h]=osz(40);return {x:90-w/2,b:60-h/2,w,h};})()},
     {k:"41a",kind:"grid24",x:171-23,b:25,w:46,h:70},
-    // the reading rest at the east end, nearest Blackwell: the counter-voice, three books open to be read
-    {k:79,kind:"rest",x:257,b:30,w:6,h:9,grp:"reading",gh:"Reading copies, left to right"},{k:80,kind:"rest",x:269,b:30,w:7,h:9,grp:"reading"},{k:81,kind:"rest",x:282,b:30,w:7,h:9,grp:"reading"}];}
+    // the reading rest at the east end, nearest Blackwell: the counter-voice, two books open to be read
+    {k:79,kind:"rest",x:263,b:30,w:6,h:9,grp:"reading",gh:"Reading copies, left to right"},{k:80,kind:"rest",x:276,b:30,w:7,h:9,grp:"reading"}];}
 function L105E(){ // the nine upright views (#4 to #12) as one band; #1 to #3 above its left end, #13 above its right
   const grp="g"+(++GRP),gap=4,vg=9,band=[46,47,48,49,50,51,52,53,54];
   const bH=Math.max(...band.map(k=>osz(k)[1])),cH=osz(43)[1],bandCy=60-(cH+vg)/2,capB=bandCy+bH/2+vg;
@@ -406,7 +406,7 @@ const VIEWS=[
   {id:"103-X",label:"103, Richard Nonas",at:[387,787],scene:"nonas",key:"72"},
   {id:"103-S",label:"103, Jene Highstein",at:[430,1000],scene:"sphere",key:"73"},
   {id:"103-E",label:"103, east wall",at:[629.3,845.8],len:323,h:180,items:L103E},
-  {id:"102",label:"102",at:[422.5,1195],scene:"suh",key:"p-suh"},
+  {id:"102",label:"102",at:[445.5,1190],scene:"suh",key:"p-suh"},
   {id:"patio",label:"Courtyard",at:[1321,793.5],court:true},
   {id:"pavilion",label:"133, pavilion",at:[1766.3,884],room:{w:26.5,d:27,h:14.5}}
 ];
@@ -1221,7 +1221,7 @@ function openObject(k){
 }
 /* the checklist, room by room */
 const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
-const GROUPS=[["106",[1,...R(4,13),2,3,14,15,70,71,69,23,24,25,26]],["105",[27,32,29,30,35,...R(36,40),"41a","41c",42,79,80,81,...R(43,55)]],
+const GROUPS=[["106",[1,...R(4,13),2,3,14,15,70,71,69,23,24,25,26]],["105",[27,32,29,30,35,...R(36,40),"41a","41c",42,79,80,...R(43,55)]],
   ["104",[56,57,58,17,19,18,59,60,61]],["103",[62,63,64,"64b",72,73,"p-girouard","p-contact",74,75,"p-notebook",76,77,"24b"]],["102",["p-suh",65]],["133",[67,78,68]],["Courtyard",["p-blackwell"]]];
 function openList(){
   stop();current=null;picks=[];tombstone(null);prevView="checklist";lastKey=null;
