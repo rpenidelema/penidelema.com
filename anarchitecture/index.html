@@ -279,11 +279,10 @@ const C={
   74:{fr:"none",a:"Laurie Anderson",t:"Institutional Dream Series: Night Court, 100 Centre Street, December 29, 1972, 10:30 pm–1 am",d:"1972",m:"Print on board, photograph and text",cr:"Courtesy of the artist",note:"New, loan to request. She slept in public places to see whether they changed her dreams. A court is an institution’s edge, slept through",W:24,H:18},
   75:{fr:"none",a:"Laurie Anderson",t:"Institutional Dream Series: Women’s Bathroom, Schermerhorn Library, Columbia University, April 3, 1972, 1–4 pm",d:"1972",m:"Print on board, photograph and text",cr:"Courtesy of the artist",note:"New, loan to request",W:24,H:18},
   76:{a:"Richard Landry",t:"Tina Girouard, Carol Goodden and Gordon Matta-Clark in front of the closed-down bodega that became FOOD",d:"1971",m:"Black and white photograph, altered by Gordon Matta-Clark",s:"8 × 10 in.",cr:"Lender to confirm",note:"New, loan to request",W:10,H:8,F:[17,14]},
-  77:{a:"Carol Goodden",t:"Photographs of FOOD under construction",d:"1971",m:"Four black and white photographs",s:"7 × 5 in. each",cr:"White Columns Archives, to confirm",note:"New, loan to request. Goodden co-founded FOOD and ran it; some sources give her name as Caroline",W:45,H:11},
-  "77a":{of:77,a:"Carol Goodden",t:"Photographs of FOOD under construction, 1 of 4",d:"1971",m:"Black and white photograph",s:"7 × 5 in.",W:5,H:7,F:[9,11]},
-  "77b":{of:77,a:"Carol Goodden",t:"Photographs of FOOD under construction, 2 of 4",d:"1971",m:"Black and white photograph",s:"7 × 5 in.",W:5,H:7,F:[9,11]},
-  "77c":{of:77,a:"Carol Goodden",t:"Photographs of FOOD under construction, 3 of 4",d:"1971",m:"Black and white photograph",s:"7 × 5 in.",W:5,H:7,F:[9,11]},
-  "77d":{of:77,a:"Carol Goodden",t:"Photographs of FOOD under construction, 4 of 4",d:"1971",m:"Black and white photograph",s:"7 × 5 in.",W:5,H:7,F:[9,11]},
+  77:{a:"Carol Goodden",t:"Photographs of FOOD under construction",d:"1971",m:"Photographs",cr:"Collection of the artist, to confirm",note:"New, loan to request. Goodden co-founded FOOD and ran it; some sources give her name as Caroline. Two of her photographs of the building work are known so far (77a, 77b). White Columns also lent four 7 × 5 in. prints of FOOD under construction to its FOOD exhibition in 1998, still to identify",W:24,H:11},
+  // each is its own photograph, named by what it shows until it has a title; no image here yet, so the object view sets out what is known
+  "77a":{of:77,a:"Carol Goodden",t:"Photographs of FOOD under construction",tx:"(Tina Girouard hauling rubbish out, with Glaza)",dsc:"Tina Girouard hauling rubbish out, with Glaza",d:"1971",m:"Photograph",s:"Size to confirm",cr:"Collection of the artist, to confirm",ref:"Published 2012",note:"Image to come. Published by the SoHo Memory Project with Goodden’s interview, as “photo: Carol Goodden”",url:"https://sohomemory.org/interview-with-carol-goodden-about-food/",urlt:"See it on the SoHo Memory Project",W:7,H:4.75,F:[11,9]},
+  "77b":{of:77,a:"Carol Goodden",t:"Photographs of FOOD under construction",tx:"(Gordon Matta-Clark and Philip Glass in dust masks)",dsc:"Gordon Matta-Clark and Philip Glass in dust masks",d:"1971",m:"Photograph",s:"Size to confirm",cr:"Collection of the artist, to confirm",ref:"Described 2025",note:"Image not available: Goodden showed this photograph to Lucien Smith when he revived FOOD in 2025; it has not been published. Photographer to confirm",url:"https://culturedmag.com/article/2025/02/25/lucien-smith-food-restaurant-new-york/",urlt:"Read about it in Cultured",W:7,H:4.75,F:[11,9]},
   78:{a:GMC,t:"Food",d:"1972",m:"16mm film on HD video, black and white, sound, 43:00",note:"New, loan to request from Electronic Arts Intermix. Camera and sound: Robert Frank, Suzanne Harris, Gordon Matta-Clark, Danny Seymour. The group’s restaurant, and the only sound in the cycle",video:"",W:32,H:18,views:[{cap:"Still"}]},
   79:{fr:"none",a:"Sharon Zukin",t:"Loft Living: Culture and Capital in Urban Change",d:"1982",m:"Book, reading copy",note:"The counter-voice: artists’ lofts as the first stage of SoHo’s conversion into the neighbourhood it is now",W:6,H:9},
   80:{fr:"none",a:"Rosalyn Deutsche",t:"Evictions: Art and Spatial Politics",d:"1996",m:"Book, reading copy",note:"Asks what art does when it takes the city, and eviction, as its subject. Beside Blackwell’s Evicted",W:7,H:9},
@@ -374,8 +373,8 @@ function L104(){ // 30'4", read east to west: left to right facing south. Window
   out.push(at(61,x+sw/2,top-h61/2,{grp:"hammons",go:1}),at(60,x+sw/2,top-h61-pg-h60/2,{grp:"hammons",go:2,gh:"Left to right; the photographs top to bottom"}));
   return out;}
 const L103N=()=>{ // FOOD, the group's setting: Landry's photograph of three of them outside the bodega that became the restaurant,
-  // Goodden's four photographs of it being built; then the second Flash Art, in its case by the opening from 104
-  const g=row(["77a","77b","77c","77d"],{x0:178,gap:3,cy:60,grp:"goodden"});g[0].gh="Left to right";
+  // Goodden's photographs of it being built; then the second Flash Art, in its case by the opening from 104
+  const g=row(["77a","77b"],{x0:178,gap:4,cy:60,grp:"goodden"});g[0].gh="Left to right";
   return [at(76,150,60),...g,{k:"24b",kind:"case",x:300,b:0,w:36,h:38}];};
 const L103W=()=>{const [,h]=osz(64),[,h2]=osz("64b"),gap=6;return [at(64,100,60+(h2+gap)/2),at("64b",100,60-(h+gap)/2),{k:62,kind:"tri2",x:250,b:26,w:40,h:72},{k:63,kind:"plate",x:458-60,b:46,w:60,h:12}];};
 const L103E=()=>[{k:"p-notebook",kind:"case",x:40,b:0,w:30,h:38},
@@ -605,12 +604,13 @@ function figure(k,view={}){
   if(src){const im=new Image();im.src=src;im.alt=`${C[k].t}${C[k].tx?" "+C[k].tx:""}`;if(C[k].lo||view.lo)im.className="lo";return im;}
   const d=document.createElement("div");d.className="ph";const [w,h]=sz(k);d.style.aspectRatio=`${w} / ${h}`;
   if(C[k].dsc){d.classList.add("vt");
-    d.innerHTML=`<p class="vt-m"><span>CCA ${esc(C[k].cr.split(". ").pop())}</span><span>${esc(C[k].s)}</span></p><p class="vt-d">(${esc(C[k].dsc)})</p><p class="vt-a">${esc(C[k].a)}, ${esc(C[k].d)}</p><p class="vt-n">${esc(C[k].note||"")}${C[k].url?`. <a href="${esc(C[k].url)}" target="_blank" rel="noopener">See it on the CCA’s website</a>`:""}</p>`;return d;}
+    d.innerHTML=`<p class="vt-m"><span>${esc(C[k].ref||"CCA "+C[k].cr.split(". ").pop())}</span><span>${esc(C[k].s)}</span></p><p class="vt-d">(${esc(C[k].dsc)})</p><p class="vt-a">${esc(C[k].a)}, ${esc(C[k].d)}</p><p class="vt-n">${esc(C[k].note||"")}${C[k].url?`. <a href="${esc(C[k].url)}" target="_blank" rel="noopener">${esc(C[k].urlt||"See it on the CCA’s website")}</a>`:""}</p>`;return d;}
   d.textContent=num(k)||"";return d;
 }
 /* the object view: the work alone, with its tombstone */
 function drawObj(k){
-  const c=C[k],views=c.views||[{}];
+  // a small group of separately lent pieces with no picture of its own shows its pieces side by side
+  const c=C[k],kids=Object.keys(C).filter(x=>String(C[x].of)===String(k)),views=c.views||(kids.length&&kids.length<4&&!pic(k)?[{pair:kids}]:[{}]);
   const wrap=document.createElement("div");wrap.className="obj";
   const fig=document.createElement("div");fig.className="fig";const cap=document.createElement("p");cap.className="cap";
   const bar=document.createElement("div");bar.className="views";
