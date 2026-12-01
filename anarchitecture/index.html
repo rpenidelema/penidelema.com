@@ -112,6 +112,15 @@ main{min-height:100%;display:flex;align-items:center;justify-content:center;padd
 .obj .pair>*{flex:1 1 0;min-width:0}
 .obj .ph{height:min(56vh,600px);max-width:100%;background:var(--block);display:grid;place-items:center;color:var(--grey)}
 .obj .pair .ph{height:auto;width:100%}
+.obj img.lo{width:min(100%,640px);height:auto}
+.obj .ph.vt{height:auto;width:min(100%,calc(min(56vh,600px) * 1.25));container-type:inline-size;box-sizing:border-box;padding:clamp(16px,4%,44px);
+  display:grid;grid-template-rows:auto 1fr auto auto;place-items:center;text-align:center;color:var(--black)}
+.obj .ph.vt p{margin:0}
+.obj .vt-m{width:100%;display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--grey);letter-spacing:.02em}
+.obj .vt-d{font-size:clamp(18px,6cqw,44px);line-height:1.12;letter-spacing:-.015em;max-width:20ch;text-wrap:balance}
+.obj .vt-a{margin-top:14px!important;font-size:13px}
+.obj .vt-n{margin-top:3px!important;font-size:12px;color:var(--grey);max-width:46ch;text-wrap:balance}
+.obj .vt-n a{color:inherit}
 .obj .cap,.room3d .n{color:var(--grey);margin:0}
 .views,.ctl{display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:center}
 .views button,.ctl button,.ctl a{text-decoration:none}
@@ -190,7 +199,7 @@ body.open .corner{display:none}
      no picture gives the proportion). Pictures live in img/<number>.jpg.
      views = what the object view offers, in order.
    ===================================================================== */
-const IMG={"1":[1600,1271],"10":[748,615],"11":[444,618],"12":[339,490],"13":[781,642],"15":[1406,1050],"16":[1024,907],"17":[792,640],"18":[796,646],"19":[512,636],"2":[922,1024],"20":[516,642],"21":[1411,1168],"22":[1007,862],"23":[656,469],"24":[1500,1000],"26":[1600,532],"27":[1600,1294],"28":[843,685],"29":[1600,1288],"3":[927,1024],"30":[843,685],"31":[1090,1040],"32":[1600,1280],"33":[1008,806],"34":[1600,1280],"35":[1600,1297],"36":[755,470],"37":[1457,931],"38":[1600,992],"39":[728,419],"4":[449,613],"40":[238,222],"43":[1600,1077],"44":[1335,1080],"45":[1600,1040],"46":[899,1080],"47":[929,1080],"48":[917,1080],"49":[954,1080],"5":[759,616],"50":[1060,1080],"51":[985,1080],"52":[951,1080],"53":[921,1080],"54":[970,1080],"55":[1600,976],"56":[1600,617],"57":[1600,1512],"58":[1080,850],"59":[1496,1166],"6":[853,614],"60":[1600,1066],"61":[1600,1066],"62":[843,1195],"63":[1600,1240],"64-2":[1500,1105],"64":[1500,1154],"65":[1600,1275],"7":[426,619],"8":[786,571],"9":[733,613]};
+const IMG={"69e":[289,205],"69f":[295,169],"69g":[295,203],"1":[1600,1271],"10":[748,615],"11":[444,618],"12":[339,490],"13":[781,642],"15":[1406,1050],"16":[1024,907],"17":[792,640],"18":[796,646],"19":[512,636],"2":[922,1024],"20":[516,642],"21":[1411,1168],"22":[1007,862],"23":[656,469],"24":[1500,1000],"26":[1600,532],"27":[1600,1294],"28":[843,685],"29":[1600,1288],"3":[927,1024],"30":[843,685],"31":[1090,1040],"32":[1600,1280],"33":[1008,806],"34":[1600,1280],"35":[1600,1297],"36":[755,470],"37":[1457,931],"38":[1600,992],"39":[728,419],"4":[449,613],"40":[238,222],"43":[1600,1077],"44":[1335,1080],"45":[1600,1040],"46":[899,1080],"47":[929,1080],"48":[917,1080],"49":[954,1080],"5":[759,616],"50":[1060,1080],"51":[985,1080],"52":[951,1080],"53":[921,1080],"54":[970,1080],"55":[1600,976],"56":[1600,617],"57":[1600,1512],"58":[1080,850],"59":[1496,1166],"6":[853,614],"60":[1600,1066],"61":[1600,1066],"62":[843,1195],"63":[1600,1240],"64-2":[1500,1105],"64":[1500,1154],"65":[1600,1275],"7":[426,619],"8":[786,571],"9":[733,613]};
 const GMC="Gordon Matta-Clark",DIV="John Divola",BAL="Lewis Baltz",ABL="Adrian Blackwell",HAM="David Hammons",ASH="Michael Asher",HAR="Suzanne Harris",HOG="Martin Hogue";
 const BENTON="Benton Museum of Art at Pomona College";
 const SPL=n=>({a:GMC,t:"Splitting"+(n?" "+n:""),d:"1974",m:"Documentation of the action “Splitting,” New Jersey, 1974",s:"10 × 8 1/8 in. (25.4 × 20.7 cm)",L:10,F:[17,14]});
@@ -262,7 +271,7 @@ const C={
   "p-dundas":{prop:1,a:ABL,t:"Dundas Square",note:"Precedent: his reading of a privately run public square in Toronto",W:40,H:28},
   "p-model":{prop:1,a:ABL,t:"Model for a Public Space",note:"Precedent: a public space proposed as a structure people complete by using it",W:40,H:28},
   /* ---------- additions, 2026-11-27: the group, its setting, and a counter-voice ---------- */
-  69:{a:"Anarchitecture group",t:"Anarchitecture",d:"1974",m:"Gelatin silver prints, eight of the thirty-three",s:"16 × 20 in. (40.6 × 50.8 cm) each",cr:"Estate of Gordon Matta-Clark on deposit at the Canadian Centre for Architecture, Montréal",note:"New, loan to request. The group showed photographs like these at 112 Greene Street, 9 to 20 March 1974, all at 16 × 20 in. and unsigned. Shown here the same way: some of the CCA prints were made by Suzanne Harris",W:113,H:47},
+  69:{a:"Anarchitecture group",t:"Anarchitecture",d:"1974",m:"Gelatin silver prints, eight of the thirty-three",s:"16 × 20 in. (40.6 × 50.8 cm) each",cr:"Estate of Gordon Matta-Clark on deposit at the Canadian Centre for Architecture, Montréal",note:"New, loan to request. Eight of the thirty-three photographs in the CCA’s Anarchitecture file. The group showed photographs like these anonymously at 112 Greene Street, 9 to 20 March 1974. 69b is by Suzanne Harris, hung beside Matta-Clark’s photograph of the same subject; 69e to 69g are also on the group’s pages in Flash Art that June",W:113,H:47},
   70:{a:"Richard Landry",t:"Floor Section Cutting",d:"1972",m:"Black and white photograph",s:"8 × 10 in.",cr:"White Columns Archives, to confirm",note:"New, loan to request. Matta-Clark cutting the floor at 112 Greene Street, seen by another member of the group",W:10,H:8,F:[17,14]},
   71:{a:"Richard Landry",t:"Floor Section Cutting with Photographs of Hole on Site",d:"1972",m:"Black and white photograph",s:"8 × 10 in.",cr:"White Columns Archives, to confirm",note:"New, loan to request",W:10,H:8,F:[17,14]},
   72:{fr:"none",a:"Richard Nonas",t:"Timber floor piece",d:"1972",m:"Four lengths of rough-hewn timber, laid two on two to make a square",note:"New, loan to request. One of the pieces from his show at 112 Greene Street, December 1972 (Tank Top, Dead Fall, Sump, Dry Well), to choose with the estate. Drawn at about 6 ft square. Weight on the floor, against Harris’s suspended glass",W:72,H:20,scene:"nonas"},
@@ -283,7 +292,20 @@ const C={
   "i-title":{intro:1,fr:"none",t:"The Afterlives of the Cut: Anarchitecture and Its Legacies",m:"Exhibition title, in a white field cut out of the handwriting. Franklin Gothic Demi and Book",s:"Centred on the wall at eye level"},
   "i-vis":{intro:1,a:"Anarchitecture",t:"The list of mutations of the word, from the group’s pages in Flash Art, nos. 46–47, June 1974, p. 70",m:"The handwritten list, enlarged and repeated over the whole face, floor to ceiling. AN ARCHITECTURE in full black, every other line in grey",s:"Each repeat about 58 × 32 in., handwriting about 2 in. high",note:"Mock-up from the web scan of the spread. A print needs a proper scan of the page"}
 };
-for(let i=1;i<=8;i++)C["69"+"abcdefgh"[i-1]]={of:69,a:"Anarchitecture group",t:`Anarchitecture, ${i} of 8`,d:"1974",m:"Gelatin silver print",s:"16 × 20 in. (40.6 × 50.8 cm)",cr:C[69].cr,W:20,H:16,F:[26,22]};
+/* the eight CCA prints, as the CCA lists them: photographer, the CCA's description of each, object number. Only 005 is digitized by the CCA; 69e–g are shown from Flash Art */
+{const DEP="Estate of Gordon Matta-Clark, on deposit at the Canadian Centre for Architecture, Montréal",GIFT="Canadian Centre for Architecture, Montréal, gift of the Estate of Gordon Matta-Clark",
+  NOT="Image not available: the CCA has not digitized this print",FA="Shown from its reproduction in Flash Art, nos. 46–47, June 1974, p. 71. The CCA has not digitized this print",
+  L="16 × 20 in. (40.6 × 50.8 cm)",G="Gelatin silver print",GMC="Gordon Matta-Clark",HAR="Suzanne Harris";
+ [["69a",GMC,"photograph of Anarchitecture letters",G,L,DEP,"005","The CCA’s scan is not reproduced here","https://www.cca.qc.ca/en/search/details/collection/object/368643"],
+  ["69b",HAR,"variation, hole in wall showing brick & plaster",G,L,DEP,"022",NOT],
+  ["69c",GMC,"hole in wall showing brick & plaster",G,L,GIFT,"032",NOT],
+  ["69d",GMC,"NYU buildings with handcut Japanese scene in cut","Hand-coloured gelatin silver print",L,DEP,"018",NOT],
+  ["69e",GMC,"house on barge",G,L,DEP,"028",FA],
+  ["69f",GMC,"moldings, arch details in a field",G,L,GIFT,"031",FA],
+  ["69g",GMC,"train derailment",G,"16 × 20 in. (40.6 × 50.7 cm)",DEP,"008",FA],
+  ["69h",GMC,"homeless man’s house",G,"Image 15 7/8 × 19 15/16 in. (40.4 × 50.6 cm)",GIFT,"033",NOT]
+ ].forEach(([k,a,dsc,m,sz,cr,no,note,url])=>C[k]={of:69,a,t:"Anarchitecture",tx:`(${dsc})`,dsc,d:"1974",m,s:sz,cr:`${cr}. PHCON2003:0006:${no}`,note,url,W:20,H:16,F:[26,22],
+   ...(note===FA?{lo:1,views:[{cap:"From Flash Art, nos. 46–47, June 1974, p. 71, at the resolution of the printed page"}]}:{})});}
 /* the Splitting prints are shown cropped to the print; the longest side, in inches, measured against the 10 in. sheet */
 Object.entries({4:9.58,5:9.61,6:9.74,7:9.73,8:10,9:8.79,10:9.49,11:9.72,12:7.7,13:9.86}).forEach(([k,l])=>C[k].L=l);
 for(const k in C)C[k].k=k;
@@ -422,7 +444,7 @@ const page=document.getElementById("page"),body=document.getElementById("pagebod
 let current=null,sel=-1,picks=[],lastKey=null,prevView=null,fit=null;
 
 function tombLines(k,open){const c=C[k];
-  const n=num(k),lines=[n?`<span class="n">${esc(n)}</span>`:"",esc(c.a),`<span class="t">${esc(c.t)}</span>${c.d?", "+esc(c.d):""}`,esc(c.m),esc(c.s),esc(c.cr),c.note?`<span class="n">${esc(c.note)}</span>`:""].filter(Boolean);
+  const n=num(k),lines=[n?`<span class="n">${esc(n)}</span>`:"",esc(c.a),`<span class="t">${esc(c.t)}</span>${c.tx?" "+esc(c.tx):""}${c.d?", "+esc(c.d):""}`,esc(c.m),esc(c.s),esc(c.cr),c.note?`<span class="n">${esc(c.note)}</span>`:""].filter(Boolean);
   return lines.map(l=>`<p>${l}</p>`).join("")+(open?`<p class="more"><a href="#o-${esc(k)}">View</a></p>`:"");}
 function tombstone(ks,open=true){
   if(!ks){tomb.innerHTML=current&&current.note||"";return;}
@@ -580,8 +602,11 @@ function drawOptions(v){
 function figure(k,view={}){
   if(!view.img&&C[k].video){const v=document.createElement("video");v.src=C[k].video;v.controls=true;v.muted=true;v.playsInline=true;v.preload="metadata";v.className="film";return v;}
   const src=view.ph?null:view.img?`img/${view.img}.jpg`:pic(k);
-  if(src){const im=new Image();im.src=src;im.alt=`${C[k].t}`;return im;}
-  const d=document.createElement("div");d.className="ph";const [w,h]=sz(k);d.style.aspectRatio=`${w} / ${h}`;d.textContent=num(k)||"";return d;
+  if(src){const im=new Image();im.src=src;im.alt=`${C[k].t}${C[k].tx?" "+C[k].tx:""}`;if(C[k].lo)im.className="lo";return im;}
+  const d=document.createElement("div");d.className="ph";const [w,h]=sz(k);d.style.aspectRatio=`${w} / ${h}`;
+  if(C[k].dsc){d.classList.add("vt");
+    d.innerHTML=`<p class="vt-m"><span>CCA ${esc(C[k].cr.split(". ").pop())}</span><span>${esc(C[k].s)}</span></p><p class="vt-d">(${esc(C[k].dsc)})</p><p class="vt-a">${esc(C[k].a)}, ${esc(C[k].d)}</p><p class="vt-n">${esc(C[k].note||"")}${C[k].url?`. <a href="${esc(C[k].url)}" target="_blank" rel="noopener">See it on the CCA’s website</a>`:""}</p>`;return d;}
+  d.textContent=num(k)||"";return d;
 }
 /* the object view: the work alone, with its tombstone */
 function drawObj(k){
@@ -1155,7 +1180,7 @@ const GROUPS=[["106",[1,...R(4,13),2,3,14,15,70,71,69,23,24,25,26]],["105",[27,3
 function openList(){
   stop();current=null;picks=[];tombstone(null);prevView="checklist";lastKey=null;
   body.innerHTML=GROUPS.map(([g,ks])=>`<section class="grp"><h2>${g}${ROOMS[g]?", "+esc(ROOMS[g][0]):""}</h2><div class="list">${ks.map(k=>{const c=C[k];
-    return `<a href="#o-${k}"><p class="n">${esc(num(k))}</p><p>${esc(c.a)}</p><p><span class="t">${esc(c.t)}</span>${c.d?", "+esc(c.d):""}</p></a>`;}).join("")}</div></section>`).join("");
+    return `<a href="#o-${k}"><p class="n">${esc(num(k))}</p><p>${esc(c.a)}</p><p><span class="t">${esc(c.t)}</span>${c.tx?" "+esc(c.tx):""}${c.d?", "+esc(c.d):""}</p></a>`;}).join("")}</div></section>`).join("");
   show("Checklist");cr.innerHTML=`<a href="#">Close</a>`;
 }
 function closePage(){stop();page.hidden=true;document.body.classList.remove("open");current=null;prevView=null;lastKey=null;tombstone(null);body.innerHTML="";cr.innerHTML=`<a href="#checklist">Checklist</a>`;}
