@@ -92,6 +92,7 @@ main{min-height:100%;display:flex;align-items:center;justify-content:center;padd
 .el .glass{fill:rgba(150,200,190,.22);stroke:var(--black);stroke-width:1px;vector-effect:non-scaling-stroke}
 .el .solid{fill:var(--black)}
 .el .mon{fill:var(--black)}
+.onwall{position:absolute;display:block;object-fit:cover;background:#000;pointer-events:none;margin:0}
 .el .wire{stroke:var(--black);stroke-width:.5px;vector-effect:non-scaling-stroke;fill:none}
 .el .hit{fill:transparent}
 .el .bg{fill:transparent}
@@ -171,16 +172,16 @@ body.open .corner{display:none}
         <rect class="z" x="769.5" y="1131" width="27" height="63"/>
         <rect class="z" x="753" y="1135.5" width="10.5" height="54"/>
         <rect class="z" x="729" y="990" width="72" height="60"/>
-        <!-- 105: the reading rest under the east end of the property wall. The twenty Hogue floor pieces are drawn here from FP below -->
-        <rect class="z" x="858" y="625" width="27" height="6"/>
-        <!-- 103: Flash Art case by the opening from 104; Harris sculptures off the west wall; Girouard textile (proposal) -->
-        <rect class="z" x="538" y="726" width="27" height="10"/>
+        <!-- 105: the reading rest on the east wall, after Baltz's four photographs. The twenty Hogue floor pieces are drawn here from FP below -->
+        <rect class="z" x="894" y="785" width="6" height="16"/>
+        <!-- 103: Harris sculptures off the west wall; Girouard's Wall Space Stage (proposal): cloths on the floor, a canopy over them, a wall of hangings behind -->
         <path class="z" d="M305 726 V771 L323 726 Z"/>
-        <path class="z" d="M305 842 H323 M305 862 H323"/>
-        <rect class="z d" x="495" y="915" width="54" height="45"/>
+        <path class="z" d="M305 793 H323 M305 813 H323"/>
+        <rect class="z d" x="455" y="838" width="108" height="66"/>
+        <path class="z d" d="M459 912 H559"/>
         <!-- 103: Nonas timbers on the floor, north-west; the Highstein sphere, south -->
         <rect class="z d" x="360" y="760" width="54" height="54"/>
-        <circle class="z d" cx="430" cy="1000" r="27"/>
+        <circle class="z d" cx="405" cy="980" r="27"/>
         <!-- 102: the passage, on the diagonal, entered from the opening out of 103; the route to reception kept clear on the east -->
         <path class="z d" d="M548 1105.8 L564 1130.2 L343 1274.2 L327 1249.8 Z"/>
         <!-- courtyard: Blackwell commission (proposal), set back from the patio entrance -->
@@ -216,7 +217,7 @@ const SPL=n=>({a:GMC,t:"Splitting"+(n?" "+n:""),d:"1974",m:"Documentation of the
 const DAY=n=>({a:GMC,t:"Day’s End, Pier 52."+n,d:"1975, printed 1977",m:"Gelatin silver print. Documentation of the action “Day’s End,” New York, 1975",s:n===2?"Sheet 10 × 8 in. (25.4 × 20.3 cm)":"Sheet 8 × 10 in. (20.3 × 25.4 cm)",L:10,F:[17,14]});
 const EV=(i,name)=>({a:ABL,t:`${name} Space (#${i} from Evicted May 1, 2000 [9 Hanna Ave.])`,d:"2001",s:"60 × 75 cm",L:29.5,F:[35,30]});
 const C={
-  1:{a:GMC,t:"Note Card",d:"c. 1973–74",L:6,F:[12,10],frame:"thin",views:[{cap:"The card, at reading scale"}]},
+  1:{a:GMC,t:"Note Card",d:"c. 1973–74",L:6,F:[12,10],frame:"thin"},
   82:{a:GMC,t:"Anarchitecture",tx:"(the opening at 112 Greene Street)",d:"1974",m:"Photograph, documentation of the opening of the exhibition at 112 Greene Street, New York",note:"New, loan to request; size and lender to confirm",W:14,H:10.5,F:[20,16.5]},
   2:{a:GMC,t:"North West",d:"1975",m:"Cibachrome print mounted on board",s:"17 × 15 1/2 in. (43.2 × 39.4 cm)",note:"Signed, titled and dated on the reverse",L:17,F:[22,20.5]},
   3:{a:GMC,t:"South East",d:"1975",m:"Cibachrome print mounted on board",s:"17 × 15 1/2 in. (43.2 × 39.4 cm)",note:"Signed and titled on the reverse",L:17,F:[22,20.5]},
@@ -234,13 +235,13 @@ const C={
   25:{pages:{n:4},a:"Liza Béar",t:"Gordon Matta-Clark: Splitting the Humphrey Street Building",d:"1974",m:"Interview, Avalanche, December 1974",note:"Reading reproduction, open to the first spread. Reinstated: it tells where the house was and why it was empty",L:14},
   26:{pages:{n:18},a:GMC,t:"Splitting",m:"Artist’s book",s:"17.8 × 28.2 cm",note:"Handling copy, closed on its rest, cover up",L:14},
   27:{a:DIV,t:"Zuma #3",d:"1977; published 1982",s:"14 7/16 × 17 7/8 in. (36.7 × 45.4 cm)",F:[24,20],L:17.875},
-  28:{cut:1,a:DIV,t:"Zuma #8",d:"1977; printed 1977",s:"9 3/4 × 12 1/16 in. (24.7 × 30.6 cm)",F:[20,16],L:12.06},
+  28:{a:DIV,t:"Zuma #8",d:"1977; printed 1977",s:"9 3/4 × 12 1/16 in. (24.7 × 30.6 cm)",F:[20,16],L:12.06},
   29:{a:DIV,t:"Zuma #21",d:"1977; published 1982",s:"9 3/4 × 12 1/16 in. (24.7 × 30.6 cm)",F:[20,16],L:12.06},
   30:{a:DIV,t:"Zuma #25",d:"1978; printed 1978/79",s:"9 13/16 × 12 1/16 in. (24.9 × 30.6 cm)",cr:BENTON,F:[20,16],L:12.06},
-  31:{cut:1,a:DIV,t:"Zuma #63",d:"1978; printed 1978/79",s:"9 11/16 × 12 in. (24.6 × 30.5 cm)",F:[20,16],L:12},
+  31:{a:DIV,t:"Zuma #63",d:"1978; printed 1978/79",s:"9 11/16 × 12 in. (24.6 × 30.5 cm)",F:[20,16],L:12},
   32:{a:DIV,t:"Zuma #39",d:"1977; printed 1978/79",s:"9 11/16 × 12 in. (24.6 × 30.5 cm)",F:[20,16],L:12},
-  33:{cut:1,a:DIV,t:"Zuma #69",d:"1977; printed 1978/79",s:"9 11/16 × 12 in. (24.6 × 30.5 cm)",note:"Date from research, to confirm",F:[20,16],L:12},
-  34:{cut:1,a:DIV,t:"Zuma #74",d:"1977; printed 1978/79",s:"9 11/16 × 12 in. (24.6 × 30.5 cm)",F:[20,16],L:12},
+  33:{a:DIV,t:"Zuma #69",d:"1977; printed 1978/79",s:"9 11/16 × 12 in. (24.6 × 30.5 cm)",note:"Date from research, to confirm",F:[20,16],L:12},
+  34:{a:DIV,t:"Zuma #74",d:"1977; printed 1978/79",s:"9 11/16 × 12 in. (24.6 × 30.5 cm)",F:[20,16],L:12},
   35:{a:DIV,t:"Zuma #14",d:"1977; printed 1978/79",s:"14 7/16 × 17 7/8 in. (36.7 × 45.4 cm)",note:"Date from research, to confirm",F:[24,20],L:17.875},
   36:{a:BAL,t:"Greenbrae 1968",d:"1968",m:"Gelatin silver print",s:"5 1/2 × 8 3/8 in. (13.9 × 21.2 cm)",cr:BENTON,note:"To confirm against Benton records",L:8.375,F:[14,11]},
   37:{a:BAL,t:"Laguna Niguel 1970",d:"1970",s:"5 13/16 × 21 11/16 in. (14.7 × 55.1 cm)",cr:BENTON,note:"The checklist size does not match this picture, which is a standard print. To confirm against Benton records",L:8.5,F:[14,11]},
@@ -251,7 +252,7 @@ const C={
   "41b":{cut:1,a:HOG,t:"[Fake] Fake Estates, Lots Under $2,000",s:"52 × 68 in.",W:68,H:52,F:[70,54],views:[{cap:"The full drawing"},{cap:"Detail, the dots and the key",ph:1}]},
   "41c":{fr:"none",a:HOG,t:"[Fake] Fake Estates, Floor Pieces",m:"20 pieces, various dimensions",scene:"floor",note:"Twenty slivers of Queens laid on the floor at full size, each with its lot number and price. Visitors may walk across them, if the artist agrees: the one place in the show where a visitor crosses a lot line. Redrawn from the artist’s 2006 pamphlet: nine lots from its list of the cheapest, at their recorded sizes; the others sized from its photographs",W:48,H:30,views:[{cap:"Syracuse, 2006",img:"41c-inst"},{cap:"The lots up close",img:"41c-1"},{cap:"Standing on a lot",img:"41c-2"},{cap:"With the wall works",img:"41-inst"},{cap:"Drawn in 105"}]},
   "41d":{cut:1,fr:"none",a:HOG,t:"[Fake] Fake Estates, booklet",note:"On a shallow book rest",W:11,H:8.5,views:[{cap:"pp. 27–28, Floor Pieces"},{cap:"pp. 25–26, Study Collage"}]},
-  42:{fr:"none",a:"Jaime Davidovich",t:"Reality Properties: Fake Estates",d:"1975",m:"Video, black and white, sound, 7 min.",note:"Wall monitor, headset below. Copies at MoMA and Electronic Arts Intermix",W:30,H:18,video:"video/42.mp4",views:[{cap:"The video, without its sound"}]},
+  42:{fr:"none",a:"Jaime Davidovich",t:"Reality Properties: Fake Estates",d:"1975",m:"Video, black and white, sound, 7 min.",note:"Wall monitor, playing as the wall is reached; headset below. Copies at MoMA and Electronic Arts Intermix",W:28,H:21,video:"video/42.mp4",views:[{cap:"The video, without its sound"}]},
   43:EV(1,"Kate McConnal’s"),44:EV(2,"Matt Harley’s"),45:EV(3,"Mark Arbour’s"),46:EV(4,"Peter Bowyer’s"),47:EV(5,"Gordon Anderson’s"),
   48:EV(6,"Gerald Baer/Balazs Hollosy’s"),49:{...EV(7,"Gerald Baer’s"),note:"Spelling to verify; the checklist reads Gerlad"},50:EV(8,"Darren O’Donnell’s"),51:EV(9,"John Redekop’s"),
   52:EV(10,"Mikey Moquin’s"),53:EV(11,"Adrian Blackwell’s"),54:EV(12,"Roy Miya’s"),55:{...EV(13,"Richard K’s"),s:"61 × 81.3 cm",L:32,F:[38,28]},
@@ -270,9 +271,9 @@ const C={
   67:{a:GMC,t:"Splitting",d:"1974",m:"Super 8mm film on HD video, black and white and color, silent, 10:50",video:"video/67.mp4",W:32,H:18,views:[{cap:"Film"}]},
   68:{a:GMC,t:"Open House",d:"1972",m:"Super 8mm film on HD video, color, silent, 41:00",note:"Shown as a 10-minute excerpt in the cycle",video:"video/68.mp4",W:32,H:18,views:[{cap:"The first ten minutes"}]},
   /* a second copy of 24, in the case in 103 */
-  "24b":{fr:"none",a:"Anarchitecture group",t:"Flash Art, the 1974 exhibition",d:"1974",m:"Magazine, open to the collective spread",note:"Second copy, in a shallow case. Status and credit to confirm",img:"24",L:15},
+  "24b":{cut:1,fr:"none",a:"Anarchitecture group",t:"Flash Art, the 1974 exhibition",d:"1974",m:"Magazine, open to the collective spread",note:"Second copy, in a shallow case. Status and credit to confirm",img:"24",L:15},
   /* proposals: not numbered on the checklist yet */
-  "p-girouard":{prop:1,fr:"none",a:"Tina Girouard",t:"Four Stages: Wall Space Stage, printed cloth",d:"1972",note:"From Four Stages, 112 Greene Street, December 1972: layers of printed cloth hung parallel to the ceiling. Here off centre, south and east of the middle of the room",W:72,H:60},
+  "p-girouard":{prop:1,fr:"none",scene:"cloth",a:"Tina Girouard",t:"Four Stages: Wall Space Stage, printed cloth",d:"1972",note:"From Four Stages, 112 Greene Street, December 1972: printed cloths laid on the floor, hung over it as a canopy and behind it as a wall. Here a little east of the middle of the room, open to the north. About 12 ft wide",W:144,H:108,views:[{cap:"Drawn in 103"},{img:"p-girouard",cap:"Four Stages, 112 Greene Street, 1972"}]},
   "p-contact":{prop:1,a:"Tina Girouard",t:"Four Stages, contact sheets",d:"1972",m:"Contact sheets of photographs of the performances",note:"Facing the textile",W:36,H:8,
     sheets:["p-contact-1","p-contact-2","p-contact-3"],views:[{cap:"Photographs"},{img:"p-contact-1",cap:"Sheet 1"},{img:"p-contact-2",cap:"Sheet 2"},{img:"p-contact-3",cap:"Sheet 3"}]},
   "p-swept":{cut:1,prop:1,a:"",t:"Swept House, document",W:16,H:20},
@@ -293,11 +294,13 @@ const C={
   76:{a:"Richard Landry",t:"Tina Girouard, Carol Goodden and Gordon Matta-Clark in front of the closed-down bodega that became FOOD",d:"1971",m:"Black and white photograph, altered by Gordon Matta-Clark",s:"8 × 10 in.",cr:"Lender to confirm",note:"New, loan to request",W:10,H:8,F:[17,14]},
   77:{a:"Carol Goodden",t:"Photographs of FOOD under construction",d:"1971",m:"Photographs",cr:"Collection of the artist, to confirm",note:"New, loan to request. Goodden co-founded FOOD and ran it; some sources give her name as Caroline. Two of her photographs of the building work are known so far (77a, 77b). White Columns also lent four 7 × 5 in. prints of FOOD under construction to its FOOD exhibition in 1998, still to identify",W:24,H:11},
   // each is its own photograph, named by what it shows until it has a title; no image here yet, so the object view sets out what is known
+  83:{a:"Bernard Kirschenbaum",t:"Plywood Arcs",d:"1973",m:"Photograph, documentation of the installation at 112 Greene Street, New York, November 1973",s:"Size to confirm",cr:"White Columns Archives, to confirm",note:"New, loan to request. Two parallel arcs of plywood, 50 ft long, their curves plotted by computer. Kirschenbaum was the eighth artist in the 1974 Anarchitecture show",W:10,H:8,F:[17,14]},
+  84:{fr:"none",a:GMC,t:"Bronx Floor",d:"1972",m:"Wood, linoleum, black and white photographs",s:"24 3/4 × 39 3/8 × 9 1/2 in. (63 × 100 × 24 cm)",cr:"mumok, Museum moderner Kunst Stiftung Ludwig Wien, formerly Hahn Collection, Cologne",note:"New, loan to request. A section cut through the floor of an abandoned Bronx building, shown with photographs of the cut. Beside Landry’s photographs of the floor cut at 112 Greene Street the same year",W:39.4,H:24.8},
   "77a":{of:77,a:"Carol Goodden",t:"Photographs of FOOD under construction",tx:"(Tina Girouard hauling rubbish out, with Glaza)",dsc:"Tina Girouard hauling rubbish out, with Glaza",d:"1971",m:"Photograph",s:"Size to confirm",cr:"Collection of the artist, to confirm",ref:"Published 2012",note:"Image to come. Published by the SoHo Memory Project with Goodden’s interview, as “photo: Carol Goodden”",url:"https://sohomemory.org/interview-with-carol-goodden-about-food/",urlt:"See it on the SoHo Memory Project",W:7,H:4.75,F:[11,9]},
   "77b":{of:77,a:"Carol Goodden",t:"Photographs of FOOD under construction",tx:"(Gordon Matta-Clark and Philip Glass in dust masks)",dsc:"Gordon Matta-Clark and Philip Glass in dust masks",d:"1971",m:"Photograph",s:"Size to confirm",cr:"Collection of the artist, to confirm",ref:"Described 2025",note:"Image not available: Goodden showed this photograph to Lucien Smith when he revived FOOD in 2025; it has not been published. Photographer to confirm",url:"https://culturedmag.com/article/2025/02/25/lucien-smith-food-restaurant-new-york/",urlt:"Read about it in Cultured",W:7,H:4.75,F:[11,9]},
   78:{a:GMC,t:"Food",d:"1972",m:"16mm film on HD video, black and white, sound, 43:00",note:"New, loan to request from Electronic Arts Intermix. Camera and sound: Robert Frank, Suzanne Harris, Gordon Matta-Clark, Danny Seymour. The group’s restaurant, and the only sound in the cycle",video:"",W:32,H:18,views:[{cap:"Still"}]},
-  79:{pages:{n:112,nav:"arrows",jpg:[9,10,39,72,73]},fr:"none",a:"Sharon Zukin",t:"Loft Living: Culture and Capital in Urban Change",d:"1982",m:"Book, reading copy",note:"The counter-voice: artists’ lofts as the first stage of SoHo’s conversion into the neighbourhood it is now",W:6,H:9},
-  80:{pages:{n:209,nav:"arrows",jpg:[1,2,3,4,5,6,8,16,17,22,27,30,43,59,60,61,62,63,64,67,68,69,83,84,88,90,95,96,97,98,99,115,118,129,154,158,161,162,173,204,208]},fr:"none",a:"Rosalyn Deutsche",t:"Evictions: Art and Spatial Politics",d:"1996",m:"Book, reading copy",note:"Asks what art does when it takes the city, and eviction, as its subject. Beside Blackwell’s Evicted",W:7,H:9},
+  79:{pages:{n:112,nav:"arrows",cover:1,jpg:[9,10,39,72,73]},fr:"none",a:"Sharon Zukin",t:"Loft Living: Culture and Capital in Urban Change",d:"1982",m:"Book, reading copy",note:"The counter-voice: artists’ lofts as the first stage of SoHo’s conversion into the neighbourhood it is now",W:6,H:9},
+  80:{pages:{n:209,nav:"arrows",cover:1,jpg:[1,2,3,4,5,6,8,16,17,22,27,30,43,59,60,61,62,63,64,67,68,69,83,84,88,90,95,96,97,98,99,115,118,129,154,158,161,162,173,204,208]},fr:"none",a:"Rosalyn Deutsche",t:"Evictions: Art and Spatial Politics",d:"1996",m:"Book, reading copy",note:"Asks what art does when it takes the city, and eviction, as its subject",W:7,H:9},
   81:{cut:1,fr:"none",a:"Brian Wallis, ed.",t:"If You Lived Here: The City in Art, Theory, and Social Activism. A Project by Martha Rosler",d:"1991",m:"Book, reading copy",note:"Rosler’s 1989 Dia project on housing and homelessness, made with the people it was about",W:7,H:9},
 
   "i-title":{intro:1,fr:"none",t:"The Afterlives of the Cut: Anarchitecture and Its Legacies",m:"Exhibition title, in a white field cut out of the handwriting. Franklin Gothic Demi and Book",s:"Centred on the wall at eye level"},
@@ -344,54 +347,60 @@ function grid(rows,{cx,x0,right,cy,gap}){const grp="g"+(++GRP);
   rows.forEach((r,i)=>{let x=left;r.forEach((k,j)=>{cells.push({i,j,x,b:yt-rh[i],w:cw[j],h:rh[i]});
     if(k){const [w,h]=osz(k);out.push({k,nolab:true,grp,x:x+(cw[j]-w)/2,b:yt-rh[i]+(rh[i]-h)/2,w,h,nt:rows.length===2&&i===0?"above":""});}x+=cw[j]+gap;});yt-=rh[i]+gap;});
   out.box={x:left,w:GW,b:top-GH,h:GH,cells};return out;}
+/* the hang is kept close: units (a work, or a pair or group read together) G in. apart, the run centred on the wall,
+   so the view, cut to the hang, shows the works large. Each unit is [width, place(x)] where place returns its items */
+const G=16;
+function run(units,cx,gap=G){const W=units.reduce((a,u)=>a+u[0],0)+gap*(units.length-1);let x=cx-W/2;const out=[];
+  units.forEach(([w,f])=>{out.push(...f(x));x+=w+gap;});return out;}
 const LAB=(x,b,o={})=>({lab:1,x,b,w:o.w||5,h:o.h||3.5});
 
 /* ---------- the walls ---------- */
 function L106E(){ // 38'8": the ten Splitting photographs alone, centred
   return grid([[4,5,6,7,8],[9,10,11,12,13]],{cx:232,cy:60,gap:3});}
-function L106W(){ // 28'7": the corners, 1972 to 1975. Landry's two photographs of the cut in the floor of 112 Greene Street;
-  // A W-Hole House (Four Corners); North West and South East. Equal intervals between the three units
-  const W=k=>osz(k)[0],units=[W(70)+4+W(71),W(14),W(2)+6+W(3)],g=(343-units.reduce((a,b)=>a+b,0))/4;
-  let x=g;const out=[];
-  out.push(at(70,x+W(70)/2,60,{grp:"landry"}),at(71,x+W(70)+4+W(71)/2,60,{grp:"landry"}));x+=units[0]+g;
-  out.push(at(14,x+W(14)/2,60));x+=units[1]+g;
-  out.push(at(2,x+W(2)/2,60,{grp:"corners"}),at(3,x+W(2)+6+W(3)/2,60,{grp:"corners"}));
-  return out;}
+function L106W(){ // 28'7": the cuts, 1972 to 1975, left to right in time. Landry's two photographs of the cut in the floor of 112 Greene Street
+  // and Matta-Clark's Bronx Floor, the same year; A W-Hole House (Four Corners); North West and South East
+  const W=k=>osz(k)[0];
+  return run([[W(70)+4+W(71),x=>[at(70,x+W(70)/2,60,{grp:"landry"}),at(71,x+W(70)+4+W(71)/2,60,{grp:"landry"})]],
+    [W(84),x=>[at(84,x+W(84)/2,60)]],[W(14),x=>[at(14,x+W(14)/2,60)]],
+    [W(2)+6+W(3),x=>[at(2,x+W(2)/2,60,{grp:"corners"}),at(3,x+W(2)+6+W(3)/2,60,{grp:"corners"})]]],171.5);}
 function L106N(){ // 15'8": the group's own photographs from the 1974 show, eight in two rows of four, unsigned as they were shown
   return grid([["69a","69b","69c","69d"],["69e","69f","69g","69h"]],{cx:94,cy:60,gap:3}).map(i=>({...i,nolab:false,grp:"ana"}));}
-function L105W(){ // five, in one row: from the house still standing to its collapse; the Benton's Zuma #25 fourth
-  const ks=[27,32,29,30,35],gap=8,W=rowW(ks,gap);return row(ks,{x0:139-W/2,gap,cy:60,grp:"zuma"});}
-function L105S(){const ks=[36,37,38,39];return row(ks,{x0:(189-rowW(ks,6))/2,gap:6,cy:60,grp:"baltz"});}
-function L105N(){ // the property wall, 26 ft, from the west end
-  return [{k:42,kind:"monitor",x:15,b:52,w:30,h:18},
-    {k:40,...(()=>{const [w,h]=osz(40);return {x:90-w/2,b:60-h/2,w,h};})()},
-    {k:"41a",kind:"grid24",x:171-23,b:25,w:46,h:70},
-    // the reading rest at the east end, nearest Blackwell: the counter-voice, two books open to be read
-    {k:79,kind:"rest",x:263,b:30,w:6,h:9,grp:"reading",gh:"Reading copies, left to right"},{k:80,kind:"rest",x:276,b:30,w:7,h:9,grp:"reading"}];}
-function L105E(){ // the nine upright views (#4 to #12) as one band; #1 to #3 above its left end, #13 above its right
+function L105W(){ // nine, in two rows, read left to right and top to bottom: from the empty house to its collapse
+  const top=[28,27,32,29,34],bot=[33,31,30,35],gap=8;
+  return [...row(top,{x0:139-rowW(top,gap)/2,gap,cy:73,grp:"zuma"}),...row(bot,{x0:139-rowW(bot,gap)/2,gap,cy:49,grp:"zuma"})];}
+function L105N(){ // the property wall, 26 ft: Davidovich's video, Fake Estates, Hogue's collage of the same lot
+  const [w40,h40]=osz(40);
+  return run([[28,x=>[{k:42,kind:"monitor",x,b:52,w:28,h:21}]],[w40,x=>[{k:40,x,b:60-h40/2,w:w40,h:h40}]],
+    [46,x=>[{k:"41a",kind:"grid24",x,b:25,w:46,h:70}]]],156);}
+function L105E(){ // 31 ft 6 in.: Baltz's four tract houses, then the reading rest: the counter-voice, two books open to be read
+  const ks=[36,37,38,39];
+  return run([[rowW(ks,6),x=>row(ks,{x0:x,gap:6,cy:60,grp:"baltz"})],
+    [20,x=>[{k:79,kind:"rest",x,b:30,w:6,h:9,grp:"reading",gh:"Reading copies, left to right"},{k:80,kind:"rest",x:x+13,b:30,w:7,h:9,grp:"reading"}]]],189);}
+function L104(){ // 30'4", read east to west: left to right facing south. Window Blow-Out; Asher's drawing beside its photograph;
+  // then the pier twice: Matta-Clark's three Day's End prints, Hammons's drawing beside his two photographs
+  const W=k=>osz(k)[0],pg=4,sw=W(60),day=W(17)+W(19)+W(18)+2*pg,[,h60]=osz(60),[,h61]=osz(61),top=60+(h60+h61+pg)/2;
+  return run([[W(56),x=>[at(56,x+W(56)/2,60)]],
+    [W(57)+pg+W(58),x=>[at(57,x+W(57)/2,60,{grp:"asher"}),at(58,x+W(57)+pg+W(58)/2,60,{grp:"asher"})]],
+    [day,x=>row([17,19,18],{x0:x,gap:pg,cy:60,grp:"dayend"})],
+    [W(59)+pg+sw,x=>[at(59,x+W(59)/2,60,{grp:"hammons",go:0}),at(61,x+W(59)+pg+sw/2,top-h61/2,{grp:"hammons",go:1}),
+      at(60,x+W(59)+pg+sw/2,top-h61-pg-h60/2,{grp:"hammons",go:2,gh:"Left to right; the photographs top to bottom"})]]],182);}
+const L103N=()=>{ // the group beyond the 1974 show: Kirschenbaum's arcs at 112 Greene Street; then FOOD, the restaurant: Landry's photograph
+  // of three of them outside the bodega that became it, and Goodden's photographs of it being built
+  const W=k=>osz(k)[0];
+  return run([[W(83),x=>[at(83,x+W(83)/2,60)]],[W(76),x=>[at(76,x+W(76)/2,60)]],
+    [W("77a")+4+W("77b"),x=>{const g=row(["77a","77b"],{x0:x,gap:4,cy:60,grp:"goodden"});g[0].gh="Left to right";return g;}]],182);};
+// from the south end: Capone's two photographs of Harris's Between Force & Form, her two glass triangles, and the glass plate in the north corner
+const L103W=()=>{const [,h]=osz(64),[,h2]=osz("64b"),gap=6;return [at(64,295,60+(h2+gap)/2),at("64b",295,60-(h+gap)/2),{k:62,kind:"tri2",x:334,b:26,w:40,h:72},{k:63,kind:"plate",x:458-60,b:46,w:60,h:12}];};
+const L103E=()=>run([[30,x=>[{k:"p-notebook",kind:"case",x,b:0,w:30,h:38}]],
+  [54,x=>[{k:74,x,b:51,w:24,h:18,grp:"dream"},{k:75,x:x+30,b:51,w:24,h:18,grp:"dream"}]],
+  [36,x=>[{k:"p-contact",kind:"sheets",x,b:56,w:36,h:8}]]],161.5);
+function L103S(){ // 28 ft 4 in., the last wall before 102: Blackwell's thirteen photographs, the nine upright views (#4 to #12) as one band;
+  // #1 to #3 above its left end, #13 above its right
   const grp="g"+(++GRP),gap=4,vg=9,band=[46,47,48,49,50,51,52,53,54];
   const bH=Math.max(...band.map(k=>osz(k)[1])),cH=osz(43)[1],bandCy=60-(cH+vg)/2,capB=bandCy+bH/2+vg;
-  const B=row(band,{x0:189-rowW(band,gap)/2,gap,cy:bandCy,grp}),end=B[B.length-1];
+  const B=row(band,{x0:170-rowW(band,gap)/2,gap,cy:bandCy,grp}),end=B[B.length-1];
   const L=row([43,44,45],{x0:B[0].x,gap,base:capB,grp}),[w13,h13]=osz(55);
   return [...L,{k:55,x:end.x+end.w-w13,b:capB,w:w13,h:h13,grp},...B];}
-function L104(){ // 30'4", read east to west: left to right facing south. Window Blow-Out; Asher's drawing beside its photograph,
-  // the middle of the wall; then the pier twice: Matta-Clark's three Day's End prints, 16 in., Hammons's drawing beside his two photographs
-  const W=k=>osz(k)[0],pg=4,sw=W(60),day=W(17)+W(19)+W(18)+2*pg,units=[W(56),W(57)+pg+W(58),day+16+W(59)+pg+sw],g=(364-units.reduce((a,b)=>a+b,0))/4;
-  let x=g;const out=[at(56,x+W(56)/2,60)];x+=units[0]+g;
-  out.push(at(57,x+W(57)/2,60,{grp:"asher"}),at(58,x+W(57)+pg+W(58)/2,60,{grp:"asher"}));x+=units[1]+g;
-  out.push(...row([17,19,18],{x0:x,gap:pg,cy:60,grp:"dayend"}));x+=day+16;
-  out.push(at(59,x+W(59)/2,60,{grp:"hammons",go:0}));x+=W(59)+pg;
-  const [,h60]=osz(60),[,h61]=osz(61),top=60+(h60+h61+pg)/2;
-  out.push(at(61,x+sw/2,top-h61/2,{grp:"hammons",go:1}),at(60,x+sw/2,top-h61-pg-h60/2,{grp:"hammons",go:2,gh:"Left to right; the photographs top to bottom"}));
-  return out;}
-const L103N=()=>{ // FOOD, the group's setting: Landry's photograph of three of them outside the bodega that became the restaurant,
-  // Goodden's photographs of it being built; then the second Flash Art, in its case by the opening from 104
-  const g=row(["77a","77b"],{x0:178,gap:4,cy:60,grp:"goodden"});g[0].gh="Left to right";
-  return [at(76,150,60),...g,{k:"24b",kind:"case",x:300,b:0,w:36,h:38}];};
-const L103W=()=>{const [,h]=osz(64),[,h2]=osz("64b"),gap=6;return [at(64,100,60+(h2+gap)/2),at("64b",100,60-(h+gap)/2),{k:62,kind:"tri2",x:250,b:26,w:40,h:72},{k:63,kind:"plate",x:458-60,b:46,w:60,h:12}];};
-const L103E=()=>[{k:"p-notebook",kind:"case",x:40,b:0,w:30,h:38},
-  {k:74,x:104,b:51,w:24,h:18,grp:"dream"},{k:75,x:134,b:51,w:24,h:18,grp:"dream"},
-  {k:"p-contact",kind:"sheets",x:228,b:56,w:36,h:8}];
 
 /* ---------- the views: one per + on the plan ----------
    at = where the + sits, in plan units (the plan drawing is 2350 x 1350, starting at 265, 405).
@@ -406,17 +415,16 @@ const VIEWS=[
   {id:"106-T",label:"106, the table",at:[783,1162.5],scene:"table"},
   {id:"106-F",label:"106, Splitting: Four Corners",at:[765,1020],scene:"corners",key:"15"},
   {id:"105-W",label:"105, west wall",at:[688,802.8],len:278,h:180,items:L105W},
-  {id:"105-S",label:"105, south wall",at:[736.8,885.4],len:189,h:180,items:L105S},
   {id:"105-N",label:"105, north wall",at:[783.1,645.5],len:312,h:180,items:L105N},
   {id:"105-F",label:"105, Floor Pieces",at:[783,758],scene:"floor",key:"41c"},
-  {id:"105-B",label:"105, reading rest",at:[871.5,651],go:"80"},
   {id:"105-E",label:"105, east wall",at:[878.3,765.5],len:378,h:180,items:L105E},
   {id:"104",label:"104, south wall",at:[439.5,687.5],len:364,h:180,items:L104},
-  {id:"103-N",label:"103, north wall",at:[551.5,752],len:364,h:180,items:L103N},
-  {id:"103-W",label:"103, west wall",at:[325,920],len:458,h:180,items:L103W},
-  {id:"103-C",label:"103, textile",at:[522,937.5],scene:"cloth",key:"p-girouard"},
+  {id:"103-N",label:"103, north wall",at:[439.5,752],len:364,h:180,items:L103N},
+  {id:"103-W",label:"103, west wall",at:[325,835],len:458,h:180,items:L103W},
+  {id:"103-C",label:"103, textile",at:[509,872],scene:"cloth",key:"p-girouard"},
   {id:"103-X",label:"103, Richard Nonas",at:[387,787],scene:"nonas",key:"72"},
-  {id:"103-S",label:"103, Jene Highstein",at:[430,1000],scene:"sphere",key:"73"},
+  {id:"103-H",label:"103, Jene Highstein",at:[405,980],scene:"sphere",key:"73"},
+  {id:"103-S",label:"103, south wall",at:[431,1044],len:340,h:180,items:L103S},
   {id:"103-E",label:"103, east wall",at:[629.3,845.8],len:323,h:180,items:L103E},
   {id:"102",label:"102",at:[445.5,1190],scene:"suh",key:"p-suh"},
   {id:"patio",label:"Courtyard",at:[1321,793.5],court:true},
@@ -425,9 +433,9 @@ const VIEWS=[
 /* room titles and texts, one short paragraph each, shown when a wall is open and nothing on it is chosen */
 const ROOMS={
   "106":["Splitting","In 1974 Matta-Clark sawed a house in Englewood, New Jersey, in two. It belonged to his dealers, Holly and Horace Solomon, and was due to be demolished. The cut survives as photographs, four corners of the roof, and the books on the table. Earlier that year the group had shown its own photographs, unsigned, at 112 Greene Street: they hang on the north wall."],
-  "105":["Lots","The cut becomes paperwork: slivers of land bought at auction, a survey, a tract, a lease, an eviction. The artists were part of this story too. Their lofts were the first stage of SoHo’s conversion into what it is now, and the books on the rest by the east wall tell that side."],
+  "105":["Lots","The cut becomes paperwork: slivers of land bought at auction, a survey, a tract, a lease. The artists were part of this story too. Their lofts were the first stage of SoHo’s conversion into what it is now, and the books on the rest by the east wall tell that side."],
   "104":["Blow-Out","Three ways of opening an institution to what is outside it: a seminar room’s windows shot out over photographs of the South Bronx; Michael Asher’s 1970 project in this college’s own gallery, open to the street day and night; a pier on the Hudson cut open in 1975, and its return as an outline in 2021."],
-  "103":["Mental Aerobics","Tina Girouard’s name for the group’s meetings. Eight artists showed together once, in March 1974, at 112 Greene Street, a block from FOOD, the restaurant some of them ran. Here each is met through what they made: glass that has to be walked around, timber laid on the floor, a sphere of cement, cloth hung from the ceiling, sleep in public places."],
+  "103":["Mental Aerobics","Tina Girouard’s name for the group’s meetings. Eight artists showed together once, in March 1974, at 112 Greene Street, a block from FOOD, the restaurant some of them ran. Here each is met through what they made: glass that has to be walked around, timber laid on the floor, a sphere of cement, cloth hung from the ceiling, sleep in public places, two arcs of plywood. On the way out, Adrian Blackwell’s photographs of thirteen artists’ live-work spaces in Toronto, emptied on one day in 2000."],
   "102":["Passage","The exhibition ends inside a boundary. A building in cloth, its doors, switches and radiator sewn at full size, crosses the room on the diagonal. The visitor walks through it and out to reception."],
   "Courtyard":["Public","Shared space, now, at the Benton: a structure to sit, eat and meet in, open without a ticket. The exhibition’s meal and its reading group happen here."],
   "133":["Open House","Three films in a cycle: the house split in two, the restaurant the group ran, and a dumpster on Greene Street made into a room."]
@@ -436,7 +444,7 @@ function roomNotes(){VIEWS.forEach(v=>{if(v.note)return;const r=ROOMS[v.id==="pa
   if(r)v.note=`<p>${esc(r[0])}</p><p class="where">${esc(v.label)}</p><p class="long">${esc(r[1])}</p>`;});}
 /* where each work lives, for the way back from its object view */
 const HOME={};VIEWS.forEach(v=>{if(v.items)v.items().forEach(i=>{if(i.k!=null&&!(String(i.k) in HOME))HOME[i.k]=v.id;});if(v.go)HOME[v.go]=HOME[v.go]||null;if(v.options)v.options.forEach(k=>HOME[k]=v.id);});
-[23,24,25,26].forEach(k=>HOME[k]="106-T");HOME[15]="106-F";HOME["41c"]="105-F";HOME["p-girouard"]="103-C";HOME[72]="103-X";HOME[73]="103-S";HOME[67]=HOME[68]=HOME[78]="pavilion";HOME["p-blackwell"]=HOME["p-dundas"]=HOME["p-model"]="patio";HOME["p-suh"]=HOME[65]="102";HOME[69]="106-N";HOME[77]="103-N";
+[23,24,25,26].forEach(k=>HOME[k]="106-T");HOME[15]="106-F";HOME["41c"]="105-F";HOME["p-girouard"]="103-C";HOME[72]="103-X";HOME[73]="103-H";HOME[67]=HOME[68]=HOME[78]="pavilion";HOME["p-blackwell"]=HOME["p-dundas"]=HOME["p-model"]="patio";HOME["p-suh"]=HOME[65]="102";HOME[69]="106-N";HOME[77]="103-N";
 /* ===================================================================== */
 const NS="http://www.w3.org/2000/svg";
 const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;};
@@ -455,7 +463,7 @@ const page=document.getElementById("page"),body=document.getElementById("pagebod
 let current=null,sel=-1,picks=[],lastKey=null,prevView=null,fit=null;
 
 function tombLines(k,open){const c=C[k];
-  const n=num(k),lines=[n?`<span class="n">${esc(n)}</span>`:"",esc(c.a),`<span class="t">${esc(c.t)}</span>${c.tx?" "+esc(c.tx):""}${c.d?", "+esc(c.d):""}`,esc(c.m),esc(c.s),esc(c.cr),c.note?`<span class="n">${esc(c.note)}</span>`:""].filter(Boolean);
+  const n=num(k),lines=[n?`<span class="n">${esc(n)}</span>`:"",esc(c.a),`<span class="t">${esc(c.t)}</span>${c.tx?" "+esc(c.tx):""}${c.d?", "+esc(c.d):""}`,esc(c.m),esc(c.s),esc(c.cr)].filter(Boolean);
   return lines.map(l=>`<p>${l}</p>`).join("")+(open?`<p class="more"><a href="#o-${esc(k)}">View</a></p>`:"");}
 function tombstone(ks,open=true){
   if(!ks){tomb.innerHTML=current&&current.note||"";return;}
@@ -536,10 +544,10 @@ function drawWall(v){
   if(floor)el("line",{x1:vx,y1:H,x2:vx+vw,y2:H,class:"e-floor"},s);
   const card=(p,l)=>{const y0=H-l.b-l.h;el("rect",{x:l.x,y:y0,width:l.w,height:l.h,class:"lbl",filter:"url(#shL)"},p);
     (l.lines||[]).forEach(([t,c],i)=>{const e=el("text",{x:l.x+LB.pad,y:y0+LB.pad+(i+.8)*LB.lh,class:"lt"+(c?" lx"+c:""),style:`font-size:${LB.fs}px`},p);e.textContent=t;});};
-  const works=items.filter(i=>!i.lab);picks=works.map(i=>i.k);
+  const works=items.filter(i=>!i.lab);picks=works.map(i=>i.k);const vids=[];
   works.forEach((it,i)=>{
     const g=el("g",{class:"e-work",tabindex:"0",role:"button","aria-label":`${num(it.k)} ${C[it.k].a||""}, ${C[it.k].t}`},s);
-    drawItem(it,g,H);
+    drawItem(it,g,H);if(it.kind==="monitor"&&C[it.k].video)vids.push({r:g.querySelector(".mon"),k:it.k,g});
     el("rect",{x:it.x-1,y:H-it.b-it.h-1,width:it.w+2,height:it.h+2,class:"hit"},g);
     const l=labelOf(it);if(l)card(g,l);
     hook(g,i);
@@ -547,9 +555,19 @@ function drawWall(v){
   // a series or composition shares one label, at its right
   groups.forEach(G=>card(el("g",{class:"glab"},s),G.lab));
   s.addEventListener("click",e=>{if(e.target.closest(".e-work,.glab"))return;leave();});
-  fit=()=>fitText(s,vw,vh,10);
+  fit=()=>{const a=fitText(s,vw,vh,10),b=vids.length?onWall(s,vids):null;return ()=>{a();b&&b();};};
   return s;
 }
+/* a video on a wall plays in its monitor as soon as the wall opens: silent, looping, laid over the drawing of the screen */
+function onWall(s,vids){const box=s.parentNode;box.style.position="relative";
+  const els=vids.map(({r,k,g})=>{const v=document.createElement("video");v.src=C[k].video;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;
+    v.setAttribute("playsinline","");v.setAttribute("muted","");v.setAttribute("aria-hidden","true");v.className="onwall";box.appendChild(v);
+    const p=v.play();if(p)p.catch(()=>{});return {v,r,g};});
+  const place=()=>{const b=box.getBoundingClientRect();els.forEach(({v,r,g})=>{const q=r.getBoundingClientRect(),ix=q.width*.045,iy=q.height*.06;
+    Object.assign(v.style,{left:q.left-b.left+box.scrollLeft+ix+"px",top:q.top-b.top+box.scrollTop+iy+"px",width:q.width-2*ix+"px",height:q.height-2*iy+"px",opacity:g.classList.contains("dim")?.4:1});});};
+  place();const ro=new ResizeObserver(place);ro.observe(box);ro.observe(s);
+  const mo=new MutationObserver(place);els.forEach(({g})=>mo.observe(g,{attributes:true,attributeFilter:["class"]}));
+  return ()=>{ro.disconnect();mo.disconnect();els.forEach(({v})=>{v.pause();v.removeAttribute("src");v.load();v.remove();});};}
 /* reception 117: the 12'1" face opposite the entrance to 106, seen straight on. Inches from the left edge
    and from the finished floor (y = -height). The whole face is covered, floor to ceiling, with the group's handwritten
    list from Flash Art (p. 70), repeated; AN ARCHITECTURE is the one line set in full black. A clean white field is
@@ -621,22 +639,27 @@ function figure(k,view={}){
   d.textContent=num(k)||"";return d;
 }
 /* a book or text read page by page, from page images in img/pages/<key>/1.jpg, 2.jpg … (for a long book of text,
-   1-bit .png pages, and .jpg only for the pages listed in jpg, the ones with pictures):
-   numbered buttons under it (nav "num"), or arrows at the two edges of the screen (nav "arrows"). Arrow keys and a swipe turn the page too. */
-function pager(k){const c=C[k],P=c.pages,n=P.n,src=i=>`img/pages/${P.dir||k}/${i+1}.${!P.jpg||P.jpg.includes(i+1)?"jpg":"png"}`;
-  const wrap=document.createElement("div");wrap.className="obj pager";
+   1-bit .png pages, and .jpg only for the pages listed in jpg, the ones with pictures). With cover, the book opens
+   on its cover (img/pages/<key>/c.jpg) and the pages follow. Arrows at the two edges of the screen turn the page;
+   under it, numbered buttons (a short book or text) or a page count (nav "arrows", a long book). Arrow keys and a swipe turn the page too. */
+function pager(k){const c=C[k],P=c.pages,cv=P.cover?1:0,n=P.n+cv,dir=`img/pages/${P.dir||k}/`,
+    src=i=>cv&&i===0?dir+"c.jpg":`${dir}${i+1-cv}.${!P.jpg||P.jpg.includes(i+1-cv)?"jpg":"png"}`;
+  const wrap=document.createElement("div");wrap.className="obj pager arrows";
   const fig=document.createElement("div");fig.className="fig";const im=new Image();im.decoding="async";fig.appendChild(im);
-  const bar=document.createElement("div"),arrows=P.nav==="arrows";bar.className=arrows?"count":"views";if(arrows)wrap.classList.add("arrows");
+  const count=P.nav==="arrows",bar=document.createElement("div");bar.className=count?"count":"views";
   const btn=(cls,lab,d)=>{const b=document.createElement("button");b.type="button";b.className="flip "+cls;b.setAttribute("aria-label",lab);
     b.innerHTML=`<svg viewBox="0 0 16 40" aria-hidden="true"><path d="${d}"/></svg>`;return b;};
-  const prev=arrows&&btn("prev","Previous page","M14 1 L2 20 L14 39"),next=arrows&&btn("next","Next page","M2 1 L14 20 L2 39");
+  const prev=btn("prev","Previous page","M14 1 L2 20 L14 39"),next=btn("next","Next page","M2 1 L14 20 L2 39");
+  const name=i=>cv&&i===0?"Cover":String(i+1-cv);
   let at=-1;
-  const go=i=>{i=Math.max(0,Math.min(n-1,i));if(i===at)return;at=i;im.src=src(i);im.alt=`${c.t}, page ${i+1} of ${n}`;
+  const go=i=>{i=Math.max(0,Math.min(n-1,i));if(i===at)return;at=i;im.src=src(i);im.alt=cv&&i===0?`${c.t}, cover`:`${c.t}, page ${i+1-cv} of ${n-cv}`;
     [i-1,i+1,i+2].forEach(j=>{if(j>=0&&j<n)new Image().src=src(j);});
-    if(arrows){bar.textContent=`${i+1} / ${n}`;prev.disabled=i===0;next.disabled=i===n-1;}
+    prev.disabled=i===0;next.disabled=i===n-1;
+    if(count)bar.textContent=cv&&i===0?`Cover · ${n-cv} pages`:`${i+1-cv} / ${n-cv}`;
     else bar.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));};
-  if(arrows){prev.addEventListener("click",()=>go(at-1));next.addEventListener("click",()=>go(at+1));wrap.append(fig,bar,prev,next);}
-  else{for(let i=0;i<n;i++){const b=document.createElement("button");b.type="button";b.textContent=String(i+1);b.setAttribute("aria-label",`Page ${i+1}`);b.addEventListener("click",()=>go(i));bar.appendChild(b);}wrap.append(fig,bar);}
+  prev.addEventListener("click",()=>go(at-1));next.addEventListener("click",()=>go(at+1));
+  if(!count)for(let i=0;i<n;i++){const b=document.createElement("button");b.type="button";b.textContent=name(i);b.setAttribute("aria-label",cv&&i===0?"Cover":`Page ${i+1-cv}`);b.addEventListener("click",()=>go(i));bar.appendChild(b);}
+  wrap.append(fig,bar,prev,next);
   let x0=null;im.addEventListener("pointerdown",e=>{x0=e.clientX;});
   im.addEventListener("pointerup",e=>{if(x0!=null&&Math.abs(e.clientX-x0)>40)go(at+(e.clientX<x0?1:-1));x0=null;});
   wrap.flip=d=>go(at+d);go(P.start||0);
@@ -664,7 +687,7 @@ function drawObj(k){
 const S3=4/3,WX=X=>(X-265)*S3,WZ=Y=>(Y-405)*S3;
 const FACES={
   "105-W":[[666,907.4],[666,698.5]],"105-N":[[666,623.5],[900.3,623.5]],"105-E":[[900.3,623.5],[900.3,907.4]],
-  "103-N":[[303,723.8],[575,723.8]],"103-W":[[303,1066],[303,723.8]],"103-E":[[651.3,723.8],[651.3,966.8]]
+  "103-N":[[303,723.8],[575,723.8]],"103-W":[[303,1066],[303,723.8]],"103-E":[[651.3,723.8],[651.3,966.8]],"103-S":[[558.3,1066],[303,1066]]
 };
 const ROOM={"105":[666,623.5,900.3,907.4],"103":[303,723.8,651.3,1066],"102":[303,1100,660,1288]},CEIL=180;
 function wallAt(face){const [a,b]=FACES[face],x0=WX(a[0]),z0=WZ(a[1]),dx=WX(b[0])-x0,dz=WZ(b[1])-z0,L=Math.hypot(dx,dz);
@@ -906,22 +929,42 @@ const SCENES={
       K.face(q.map(x=>P(x)),o);});
     return {K,T:[x0+13*12,0,z0+16*12],R:228,yaw:0,pitch:.66,sway:.28,pmin:.12,pmax:1.4,keys:["41c"]};},
 
-  /* 103: the Girouard cloth, proposed, three layers hung parallel to the ceiling */
-  cloth(){const K=sceneKit(),x=WX(495),z=WZ(915),w=54*S3,d=45*S3,W=[];
-    // a slice of the room around it: the floor and the ceiling it hangs from
-    const m=26,X0=x-5-m,X1=x+8+w+m,Z0=z-m,Z1=z+12+d+m,P=[[X0,Z0],[X1,Z0],[X1,Z1],[X0,Z1]],fl=[],cl=[],up=[];
-    for(let i=0;i<4;i++){const [p,q]=[P[i],P[(i+1)%4]];fl.push([p[0],0,p[1]],[q[0],0,q[1]]);cl.push([p[0],CEIL,p[1]],[q[0],CEIL,q[1]]);up.push([p[0],0,p[1]],[p[0],CEIL,p[1]]);}
-    K.seg(.55,fl);K.seg(.2,cl);K.seg(.14,up);
-    [[0,0,84],[8,6,90],[-5,12,96]].forEach(([dx,dz,y],i)=>{const a=x+dx,b=z+dz,det=[];
-      for(let t=6;t<w+d;t+=6+(i*2)){const p=[a+Math.max(0,t-d),y,b+Math.min(d,t)],q=[a+Math.min(w,t),y,b+Math.max(0,t-w)];det.push(p,q);}
-      K.face([[a,y,b],[a+w,y,b],[a+w,y,b+d],[a,y,b+d]],{k:"p-girouard",f:"rgba(255,255,255,.82)",det,da:.22,L:1+i});
-      [[a,b],[a+w,b],[a,b+d],[a+w,b+d]].forEach(([p,q])=>W.push([p,y,q],[p,CEIL,q]));});
-    K.seg(.45,W,{top:1});
-    return {K,T:[x+w/2,92,z+d/2],R:104,yaw:.8,pitch:.2,sway:.3,pmin:-.3,pmax:1.1,keys:["p-girouard"]};},
+  /* 103: Tina Girouard's Wall Space Stage, proposed, after the photograph of Four Stages at 112 Greene Street, 1972. Three parts,
+     each of four printed cloths side by side: the stage, laid on the floor; the space, a canopy hung over it on wires, tipped a
+     little toward the room; the wall, four lengths hung from a batten behind, the second one black. The patterns are the cloths
+     in the photograph. It stands a little east of the middle of 103, the open side to the north, where visitors come in from 104,
+     with Nonas's timbers, Highstein's sphere and Harris's glass drawn faintly around it. The view opens on the whole room, then comes down to it. */
+  cloth(){const K=sceneKit(),k="p-girouard",SRC="img/p-girouard.jpg",x0=WX(455),z0=WZ(838),w=144,d=88,pw=34,gap=(w-4*pw)/3;
+    K.room("103",["103-N","103-W","103-E","103-S"]);
+    // the others in the room, faint: Nonas's square of timbers, Highstein's sphere, Harris's two triangles and her plate
+    {const nx=WX(360),nz=WZ(760),S=72,T=20,L=[];const sq=(y)=>[[nx,y,nz],[nx+S,y,nz],[nx+S,y,nz],[nx+S,y,nz+S],[nx+S,y,nz+S],[nx,y,nz+S],[nx,y,nz+S],[nx,y,nz]];
+      L.push(...sq(0),...sq(T));[[nx,nz],[nx+S,nz],[nx+S,nz+S],[nx,nz+S]].forEach(([x,z])=>L.push([x,0,z],[x,T,z]));
+      const cx=WX(405),cz=WZ(980),r=36;for(let j=0;j<36;j++){const a=2*Math.PI*j/36,b=2*Math.PI*(j+1)/36;
+        L.push([cx+r*Math.cos(a),r,cz+r*Math.sin(a)],[cx+r*Math.cos(b),r,cz+r*Math.sin(b)],[cx+r*Math.cos(a),r+r*Math.sin(a),cz],[cx+r*Math.cos(b),r+r*Math.sin(b),cz]);}
+      const hx=WX(305);[WZ(793),WZ(813)].forEach(z=>L.push([hx,26,z],[hx+24,98,z],[hx+24,98,z],[hx+24,26,z],[hx+24,26,z],[hx,26,z]));
+      L.push([hx,46,WZ(726)],[hx+24,52,WZ(726)],[hx+24,52,WZ(726)],[hx,46,WZ(771)],[hx,46,WZ(771)],[hx,46,WZ(726)]);
+      K.seg(.2,L);}
+    const cn=[[.135,.46,.268,.62],[.292,.444,.477,.659],[.471,.444,.704,.664],[.74,.44,.883,.586]],
+      crops={floor:[cn[1],cn[3],cn[0],cn[2]],canopy:cn,
+      wall:[[.197,.229,.34,.425],[.34,.229,.489,.425],[.499,.229,.63,.425],[.638,.229,.776,.425]]};
+    const W=[];
+    for(let i=0;i<4;i++){const a=x0+i*(pw+gap),b=a+pw,j=[.6,-.8,.4,-.3][i];
+      // the stage: cloths on the floor, a little out of line, as laid by hand
+      K.face([[a+j,.15,z0+4],[b+j,.15,z0+4+j],[b,.15,z0+d-6],[a,.15,z0+d-6+j]],{k,f:"#f6f6f6",img:{src:SRC,crop:crops.floor[i],alpha:.8},L:0,a:.55});
+      // the space: the canopy, its back edge higher, hung at the corners
+      const yf=80,yb=94,zf=z0,zb=z0+d-8;
+      K.face([[a,yb,zb],[b,yb,zb],[b,yf,zf],[a,yf,zf]],{k,f:"#f6f6f6",img:{src:SRC,crop:crops.canopy[i],alpha:.85},L:2+i*.01});
+      [[a+1,yf,zf],[b-1,yf,zf],[a+1,yb,zb],[b-1,yb,zb]].forEach(([x,y,z])=>W.push([x,y,z],[x,CEIL,z]));
+      // the wall: four lengths hung from a batten behind, falling to about 4 ft off the floor
+      const zw=WZ(912),yt=150,yl=46;
+      K.face([[a,yt,zw],[b,yt,zw],[b,yl,zw],[a,yl,zw]],{k,f:i===1?"#1a1a1a":"#f6f6f6",img:i===1?null:{src:SRC,crop:crops.wall[i],alpha:.8},L:1});}
+    const zw=WZ(912);W.push([x0-6,150,zw],[x0+w+6,150,zw],[x0-6,150,zw],[x0-6,CEIL,zw],[x0+w+6,150,zw],[x0+w+6,CEIL,zw]);
+    K.seg(.4,W,{top:1});
+    return {K,T:[x0+w/2,70,z0+d/2+10],R:150,yaw:2.75,pitch:.2,sway:.32,pmin:-.15,pmax:1.35,intro:{pitch:1.2,dist:2.5,ms:4200},keys:["p-girouard"]};},
 
   /* 103: Richard Nonas, four rough timbers laid two on two to make a square, about 6 ft, on the floor north-west of the cloth */
   nonas(){const K=sceneKit(),x0=WX(360),z0=WZ(760),S=72,T=10,k="72";
-    K.room("103",["103-N","103-W","103-E"]);
+    K.room("103",["103-N","103-W","103-E","103-S"]);
     // one timber: a box, its top drawn again with the grain, the ends a little out of square
     const beam=(xa,ya,za,xb,yb,zb,alongX,j)=>{K.box(xa,ya,za,xb,yb,zb,{k,f:"#fafafa",L:1,open:1});
       const det=[];for(let t=1;t<4;t++){const f=t/4+(t===2?.04*j:0);
@@ -936,9 +979,9 @@ const SCENES={
     beam(x0+1,T,z0-1,x0+T+1,2*T,z0+S+2,0,1);beam(x0+S-T-1,T,z0+1,x0+S-1,2*T,z0+S-1,0,-1);
     return {K,T:[x0+S/2,8,z0+S/2],R:62,yaw:.7,pitch:.55,sway:.3,pmin:.06,pmax:1.4,keys:["72"]};},
 
-  /* 103: Jene Highstein, a sphere from the Black Sphere series, drawn at 6 ft, resting on the floor south of the cloth */
-  sphere(){const K=sceneKit(),cx=WX(430),cz=WZ(1000),r=36,k="73",N=22,M=36;
-    K.room("103",["103-N","103-W","103-E"]);
+  /* 103: Jene Highstein, a sphere from the Black Sphere series, drawn at 6 ft, resting on the floor south-west of the cloth, clear of the Blackwell wall */
+  sphere(){const K=sceneKit(),cx=WX(405),cz=WZ(980),r=36,k="73",N=22,M=36;
+    K.room("103",["103-N","103-W","103-E","103-S"]);
     const P=(i,j)=>{const th=Math.PI*i/N,ph=2*Math.PI*j/M;return [cx+r*Math.sin(th)*Math.cos(ph),r+r*Math.cos(th),cz+r*Math.sin(th)*Math.sin(ph)];};
     const Lt=[-.45,.78,.43],ln=Math.hypot(...Lt);
     // its weight on the floor: a soft shadow under it
@@ -1010,7 +1053,7 @@ function drawScene(v){
     for(const {F,P} of drawn){
       const path=()=>{g.beginPath();P.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();};
       path();g.fillStyle=F.f||"#fff";g.fill();
-      const im=F.img&&F.img.src&&getImg(F.img.src);if(im)picture(F,im);
+      const im=F.img&&F.img.src&&getImg(F.img.src);if(im){g.globalAlpha=F.img.alpha||1;picture(F,im);g.globalAlpha=1;}
       if(F.det){g.strokeStyle=`rgba(${F.c||"0,0,0"},${F.da||.3})`;g.lineWidth=.6;g.beginPath();strokeSegs(F.det);g.stroke();}
       if(F.txt)stencil(F.txt);
       if(F.a!==0){const on=F.k!=null&&(String(F.k)===selK||String(F.k)===hover);path();g.strokeStyle=`rgba(${F.c||"0,0,0"},${F.a??1})`;g.lineWidth=on?(F.c?1.3:1.8):(F.c?.8:1);g.stroke();}
@@ -1267,8 +1310,8 @@ function openObject(k){
 }
 /* the checklist, room by room */
 const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
-const GROUPS=[["106",[1,82,...R(4,13),2,3,14,15,70,71,69,23,24,25,26]],["105",[27,32,29,30,35,...R(36,40),"41a","41c",42,79,80,...R(43,55)]],
-  ["104",[56,57,58,17,19,18,59,60,61]],["103",[62,63,64,"64b",72,73,"p-girouard","p-contact",74,75,"p-notebook",76,77,"24b"]],["102",["p-suh",65]],["133",[67,78,68]],["Courtyard",["p-blackwell"]]];
+const GROUPS=[["106",[1,82,...R(4,13),70,71,84,14,2,3,15,69,23,24,25,26]],["105",[28,27,32,29,34,33,31,30,35,42,40,"41a","41c",36,37,38,39,79,80]],
+  ["104",[56,57,58,17,19,18,59,60,61]],["103",[83,76,77,64,"64b",62,63,72,73,"p-girouard","p-contact",74,75,"p-notebook",...R(43,55)]],["102",["p-suh",65]],["133",[67,78,68]],["Courtyard",["p-blackwell"]]];
 function openList(){
   stop();current=null;picks=[];tombstone(null);prevView="checklist";lastKey=null;
   body.innerHTML=GROUPS.map(([g,ks])=>`<section class="grp"><h2>${g}${ROOMS[g]?", "+esc(ROOMS[g][0]):""}</h2><div class="list">${ks.map(k=>{const c=C[k];
