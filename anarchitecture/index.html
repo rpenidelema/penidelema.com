@@ -213,7 +213,7 @@ body.open .corner{display:none}
      no picture gives the proportion). Pictures live in img/<number>.jpg.
      views = what the object view offers, in order.
    ===================================================================== */
-const IMG={"14":[1600,1213],"71":[1589,1600],"25":[1600,1161],"69a":[1400,1118],"70":[1500,1011],"72":[1600,1039],"73":[919,597],"76":[452,590],"79":[251,400],"80":[389,500],"82":[700,525],"p-notebook":[1000,785],"p-contact":[1600,1005],"p-contact-1":[600,754],"p-contact-2":[600,631],"p-contact-3":[600,686],"p-girouard":[838,1024],"41a":[829,429],"69e":[289,205],"69f":[295,169],"69g":[295,203],"1":[1600,1271],"10":[748,615],"11":[444,618],"12":[339,490],"13":[781,642],"15":[1406,1050],"16":[1024,907],"17":[792,640],"18":[796,646],"19":[512,636],"2":[922,1024],"20":[516,642],"21":[1411,1168],"22":[1007,862],"23":[656,469],"24":[1500,1000],"26":[1400,901],"27":[1600,1294],"28":[843,685],"29":[1600,1288],"3":[927,1024],"30":[843,685],"31":[1090,1040],"32":[1600,1280],"33":[1008,806],"34":[1600,1280],"35":[1600,1297],"36":[755,470],"37":[1457,931],"38":[1600,992],"39":[728,419],"4":[449,613],"40":[238,222],"43":[1600,1077],"44":[1335,1080],"45":[1600,1040],"46":[899,1080],"47":[929,1080],"48":[917,1080],"49":[954,1080],"5":[759,616],"50":[1060,1080],"51":[985,1080],"52":[951,1080],"53":[921,1080],"54":[970,1080],"55":[1600,976],"56":[1600,617],"57":[1600,1512],"58":[1080,850],"59":[1496,1166],"6":[853,614],"60":[1600,1066],"61":[1600,1066],"62":[843,1195],"63":[1600,1240],"64-2":[1500,1105],"64":[1500,1154],"65":[1600,1275],"7":[426,619],"8":[786,571],"9":[733,613]};
+const IMG={"14":[1600,1213],"p-isonomia":[1600,856],"71":[1589,1600],"25":[1600,1161],"69a":[1400,1118],"70":[1500,1011],"72":[1600,1039],"73":[919,597],"76":[452,590],"79":[251,400],"80":[389,500],"82":[700,525],"p-notebook":[1000,785],"p-contact":[1600,1005],"p-contact-1":[600,754],"p-contact-2":[600,631],"p-contact-3":[600,686],"p-girouard":[838,1024],"41a":[829,429],"69e":[289,205],"69f":[295,169],"69g":[295,203],"1":[1600,1271],"10":[748,615],"11":[444,618],"12":[339,490],"13":[781,642],"15":[1406,1050],"16":[1024,907],"17":[792,640],"18":[796,646],"19":[512,636],"2":[922,1024],"20":[516,642],"21":[1411,1168],"22":[1007,862],"23":[656,469],"24":[1500,1000],"26":[1400,901],"27":[1600,1294],"28":[843,685],"29":[1600,1288],"3":[927,1024],"30":[843,685],"31":[1090,1040],"32":[1600,1280],"33":[1008,806],"34":[1600,1280],"35":[1600,1297],"36":[755,470],"37":[1457,931],"38":[1600,992],"39":[728,419],"4":[449,613],"40":[238,222],"43":[1600,1077],"44":[1335,1080],"45":[1600,1040],"46":[899,1080],"47":[929,1080],"48":[917,1080],"49":[954,1080],"5":[759,616],"50":[1060,1080],"51":[985,1080],"52":[951,1080],"53":[921,1080],"54":[970,1080],"55":[1600,976],"56":[1600,617],"57":[1600,1512],"58":[1080,850],"59":[1496,1166],"6":[853,614],"60":[1600,1066],"61":[1600,1066],"62":[843,1195],"63":[1600,1240],"64-2":[1500,1105],"64":[1500,1154],"65":[1600,1275],"7":[426,619],"8":[786,571],"9":[733,613]};
 const GMC="Gordon Matta-Clark",DIV="John Divola",BAL="Lewis Baltz",ABL="Adrian Blackwell",HAM="David Hammons",ASH="Michael Asher",HAR="Suzanne Harris",HOG="Martin Hogue";
 const BENTON="Benton Museum of Art at Pomona College";
 const SPL=n=>({a:GMC,t:"Splitting"+(n?" "+n:""),d:"1974",m:"Documentation of the action “Splitting,” New Jersey, 1974",s:"10 × 8 1/8 in. (25.4 × 20.7 cm)",L:10,F:[17,14]});
@@ -284,6 +284,7 @@ const C={
   "p-notebook":{prop:1,fr:"none",a:"Laurie Anderson",t:"Notebook, open to Duet for Door Jamb",note:"In a shallow case. Only the cover is known so far; the page to confirm with the artist",W:16,H:10},
   "p-suh":{prop:1,a:"Do Ho Suh",t:"Proposal one: new commission",lk:"Proposal one: new commission by Do Ho Suh",m:"Translucent polyester fabric, stainless steel wire",s:"About 8 ft 4 in. × 3 ft 3 in. × 25 ft",note:"Working option, after his Hub works and the house he hung at MMCA Seoul: a passage at full scale on the diagonal, entered straight from 103, three hubs one after another, every door frame, door, switch, outlet, radiator and light sewn in deep ultramarine. A parallel route stays clear between 103 and the exit to reception",scene:"suh",W:40,H:28},
   "p-blackwell":{prop:1,a:ABL,t:"Commission for the courtyard",m:"A structure for sitting, eating and meeting, timber and steel, about 10 × 7 ft",note:"Brief: a place the public can use without a ticket for the run of the show. It hosts a shared meal after FOOD and the weekly reading group from the 106 table. In the open centre, set back from the patio entrance; the routes on either side stay open",W:120,H:84},
+  "p-isonomia":{prop:1,prec:1,a:ABL,t:"Isonomia in Toronto? (harbour)",d:"2019",m:"Ash harvested in Toronto",s:"360 × 360 × 108 in. (914.4 × 914.4 × 274.3 cm)",cr:"Commissioned by the Toronto Biennial of Art. On view at 259 Lake Shore Blvd E as part of the Toronto Biennial of Art (2019)",W:40,H:28},
   "p-dundas":{prop:1,a:ABL,t:"Dundas Square",note:"Precedent: his reading of a privately run public square in Toronto",W:40,H:28},
   "p-model":{prop:1,a:ABL,t:"Model for a Public Space",note:"Precedent: a public space proposed as a structure people complete by using it",W:40,H:28},
   /* ---------- additions, 2026-11-27: the group, its setting, and a counter-voice ---------- */
@@ -335,7 +336,7 @@ function osz(k){const c=C[k],[w,h]=sz(k);if(c.fr==="none")return [w,h];
   if(c.F){const a=Math.max(...c.F),b=Math.min(...c.F);return w>=h?[a,b]:[b,a];}
   const m=Math.min(4,Math.max(2,.2*Math.max(w,h)))+1;return [w+2*m,h+2*m];}
 const pic=k=>{const c=C[k]||{},key=c.img||k;return IMG[key]?`img/${key}.jpg`:null;};
-const num=k=>C[k].prop?"Proposal":C[k].intro?"":C[k].of?String(C[k].of):k==="24b"?"24, second copy":k==="64b"?"64":String(k);
+const num=k=>C[k].prec?"Precedent":C[k].prop?"Proposal":C[k].intro?"":C[k].of?String(C[k].of):k==="24b"?"24, second copy":k==="64b"?"64":String(k);
 
 /* layout helpers. Every item: k, x = inches from the left end of the wall, b = height of its
    bottom above the floor, w and h. Left and right are for someone facing the wall. */
@@ -448,7 +449,7 @@ function roomNotes(){VIEWS.forEach(v=>{if(v.note)return;const r=ROOMS[v.id==="pa
   if(r)v.note=`<p>${esc(r[0])}</p><p class="where">${esc(v.label)}</p><p class="long">${esc(r[1])}</p>`;});}
 /* where each work lives, for the way back from its object view */
 const HOME={};VIEWS.forEach(v=>{if(v.items)v.items().forEach(i=>{if(i.k!=null&&!(String(i.k) in HOME))HOME[i.k]=v.id;});if(v.go)HOME[v.go]=HOME[v.go]||null;if(v.options)v.options.forEach(k=>HOME[k]=v.id);});
-[23,24,25,26].forEach(k=>HOME[k]="106-T");HOME[15]="106-F";HOME["41c"]="105-F";HOME["p-girouard"]="103-C";HOME[72]="103-X";HOME[73]="103-H";HOME[67]=HOME[68]="pavilion";HOME["p-blackwell"]=HOME["p-dundas"]=HOME["p-model"]="patio";HOME["p-suh"]="102";HOME[65]="102-B";HOME[69]="106-N";HOME[77]="103-N";
+[23,24,25,26].forEach(k=>HOME[k]="106-T");HOME[15]="106-F";HOME["41c"]="105-F";HOME["p-girouard"]="103-C";HOME[72]="103-X";HOME[73]="103-H";HOME[67]=HOME[68]="pavilion";HOME["p-blackwell"]=HOME["p-isonomia"]=HOME["p-dundas"]=HOME["p-model"]="patio";HOME["p-suh"]="102";HOME[65]="102-B";HOME[69]="106-N";HOME[77]="103-N";
 /* ===================================================================== */
 const NS="http://www.w3.org/2000/svg";
 const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;};
@@ -1223,7 +1224,7 @@ function drawCourt(w){
   const wrap=document.createElement("div");wrap.className="room3d";
   const cv=document.createElement("canvas");cv.setAttribute("role","img");cv.setAttribute("aria-label","The courtyard drawn in perspective, with the work at its centre");
   const ctl=document.createElement("div");ctl.className="ctl";
-  ctl.innerHTML=`<a href="#o-p-blackwell">${esc(C["p-blackwell"].a)}, ${esc(C["p-blackwell"].t)}</a>`;
+  ctl.innerHTML=`<a href="#o-p-blackwell">${esc(C["p-blackwell"].a)}, ${esc(C["p-blackwell"].t)}</a><a class="alt" href="#o-p-isonomia">${esc(C["p-isonomia"].a)}, ${esc(C["p-isonomia"].t)}</a>`;
   wrap.append(cv,ctl);
   const g=cv.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1);let W=0,H=0;
   const size=()=>{const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;};
@@ -1342,7 +1343,7 @@ function openObject(k){
 /* the checklist, room by room */
 const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const GROUPS=[["106",[1,82,...R(4,13),70,71,14,2,3,15,69,23,24,25,26]],["105",[28,27,32,29,34,33,31,30,35,42,40,"41a","41c",36,37,38,39,79,80]],
-  ["104",[56,57,58,17,19,18,59,60,61]],["103",[83,76,77,64,"64b",62,63,72,73,"p-girouard","p-contact",74,75,"p-notebook",...R(43,55)]],["102",["p-suh",65]],["133",[67,68]],["Courtyard",["p-blackwell"]]];
+  ["104",[56,57,58,17,19,18,59,60,61]],["103",[83,76,77,64,"64b",62,63,72,73,"p-girouard","p-contact",74,75,"p-notebook",...R(43,55)]],["102",["p-suh",65]],["133",[67,68]],["Courtyard",["p-blackwell","p-isonomia"]]];
 function openList(){
   stop();current=null;picks=[];tombstone(null);prevView="checklist";lastKey=null;
   body.innerHTML=GROUPS.map(([g,ks])=>`<section class="grp"><h2>${g}${ROOMS[g]?", "+esc(ROOMS[g][0]):""}</h2><div class="list">${ks.map(k=>{const c=C[k];
