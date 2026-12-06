@@ -375,11 +375,10 @@ function L105N(){ // the property wall, 26 ft: Davidovich's video, Fake Estates,
   const [w40,h40]=osz(40);
   return run([[28,x=>[{k:42,kind:"monitor",x,b:52,w:28,h:21}]],[w40,x=>[{k:40,x,b:60-h40/2,w:w40,h:h40}]],
     [46,x=>[{k:"41a",kind:"grid24",x,b:25,w:46,h:70}]]],156);}
-function L105E(){ // 31 ft 6 in.: Baltz's four tract houses, alone
+function L105E(){ // 31 ft 6 in.: Baltz's four tract houses, then the reading rest: the counter-voice, two books open to be read
   const ks=[36,37,38,39];
-  return run([[rowW(ks,6),x=>row(ks,{x0:x,gap:6,cy:60,grp:"baltz"})]],189);}
-function L105S(){ // 15 ft 9 in.: the reading rest, the counter-voice, two books open to be read
-  return run([[20,x=>[{k:79,kind:"rest",x,b:30,w:6,h:9,grp:"reading",gh:"Reading copies, left to right"},{k:80,kind:"rest",x:x+13,b:30,w:7,h:9,grp:"reading"}]]],94.5);}
+  return run([[rowW(ks,6),x=>row(ks,{x0:x,gap:6,cy:60,grp:"baltz"})],
+    [20,x=>[{k:79,kind:"rest",x,b:30,w:6,h:9,grp:"reading",gh:"Reading copies, left to right"},{k:80,kind:"rest",x:x+13,b:30,w:7,h:9,grp:"reading"}]]],189);}
 function L104(){ // 30'4", read east to west: left to right facing south. Window Blow-Out; Asher's drawing beside its photograph;
   // then the pier twice: Matta-Clark's three Day's End prints, Hammons's drawing beside his two photographs
   const W=k=>osz(k)[0],pg=4,sw=W(60),day=W(17)+W(19)+W(18)+2*pg,[,h60]=osz(60),[,h61]=osz(61),top=60+(h60+h61+pg)/2;
@@ -422,7 +421,6 @@ const VIEWS=[
   {id:"105-N",label:"105, north wall",at:[783.1,645.5],len:312,h:180,items:L105N},
   {id:"105-F",label:"105, Floor Pieces",at:[783,758],scene:"floor",key:"41c"},
   {id:"105-E",label:"105, east wall",at:[878.3,765.5],len:378,h:180,items:L105E},
-  {id:"105-S",label:"105, south wall",at:[736.8,885.4],len:189,h:180,items:L105S},
   {id:"104",label:"104, south wall",at:[439.5,687.5],len:364,h:180,items:L104},
   {id:"103-N",label:"103, north wall",at:[439.5,752],len:364,h:180,items:L103N},
   {id:"103-W",label:"103, west wall",at:[325,835],len:458,h:180,items:L103W},
@@ -438,13 +436,13 @@ const VIEWS=[
 ];
 /* room titles and texts, one short paragraph each, shown when a wall is open and nothing on it is chosen */
 const ROOMS={
-  "106":["Splitting","In 1974 Matta-Clark sawed a house in Englewood, New Jersey, in two. It belonged to his dealers, Holly and Horace Solomon, and was due to be demolished, and before it came down he lowered one half on its foundation so that a line of daylight ran through the house. The cut survives as photographs, as the four corners of the roof, and as the books on the table. Earlier that year the group had shown its own photographs, unsigned, at 112 Greene Street. They hang on the north wall, where a hole knocked through a wall appears twice, once in Matta-Clark’s print and once in Suzanne Harris’s."],
-  "105":["Lots","In 1973 Matta-Clark bought fifteen slivers of land at a New York City auction, most of them in Queens, for between $25 and $75 each. Some were a foot or two wide, some could not be reached from any street, and he called them Fake Estates. Here the cut has left the saw and become paperwork, a deed with a block and lot number. Martin Hogue lays lots like these out at full size on the floor, so that a visitor crosses a property line in a single step. Around them, John Divola paints inside an abandoned house at Zuma Beach and Lewis Baltz photographs tract houses before anyone has moved in. On the reading rest by the south wall, two books tell the other side of the story: the lofts the artists took over in SoHo were the first stage of the neighbourhood’s conversion into what it is now."],
-  "104":["Blow-Out","Three times in this room someone opens an institution to what lies outside it. In 1976, invited to show at the Institute for Architecture and Urban Studies in New York, Matta-Clark shot out the windows of its seminar room with an air rifle and hung photographs of South Bronx housing projects, their own windows smashed, in the empty frames. The glass was replaced before the opening. Six years earlier Michael Asher took the doors off the college gallery here at Pomona and left it open to the street day and night. And the pier shed on the Hudson that Matta-Clark cut open in 1975 has come back, in David Hammons’s Day’s End, as an outline in steel standing in the river."],
-  "103":["Mental Aerobics","Tina Girouard’s name for the meetings the group held through 1973 and into 1974, at FOOD, the restaurant some of them ran at the corner of Prince and Wooster Streets, and at 112 Greene Street a block away. The photographs on the north wall show them building FOOD by hand in 1971. Their works stand on the floor among the visitors, and each has to be walked around: Suzanne Harris’s glass, which you find only by moving, Richard Nonas’s timber, Jene Highstein’s sphere, Girouard’s printed cloth hung as a stage. Laurie Anderson photographs herself asleep in a night court and a library bathroom. On the south wall, Adrian Blackwell’s photographs record thirteen studios in Toronto emptied on one day in 2000, each titled with the name of the person who had worked there."],
-  "102":["Passage","Two proposals for the last room, and either would put the visitor inside a boundary. The first is a commission from Do Ho Suh: a passage of translucent fabric, sewn at full size with its doors, switches and radiator, crossing the room on the diagonal from 103 to the way out. The second reinstalls Richard Wilson’s 20:50 (1987), which fills a room to waist height with used sump oil. A steel walkway narrows into it until the visitor stands surrounded by a black surface that holds the whole ceiling in reflection."],
-  "Courtyard":["Public","Adrian Blackwell’s structure in the courtyard is for sitting, eating and meeting, and it is open without a ticket. Its form would be worked out with the people who will use it, as in his Models for a Public Space, structures their users complete. The exhibition’s shared meal, held in memory of FOOD, and its weekly reading group meet here."],
-  "133":["Open House","Two films play here in turn. Splitting (1974) follows the house in Englewood from the first cut to the lowering of its back half. Open House (1972) records a party in the dumpster Matta-Clark set on Greene Street, in front of 112, and divided into rooms with salvaged doors, so that anyone passing could walk in."]
+  "106":["Splitting","In 1974 Matta-Clark sawed a house in Englewood, New Jersey, in two. It belonged to his dealers, Holly and Horace Solomon, and was due to be demolished. The cut survives as photographs, four corners of the roof, and the books on the table. Earlier that year the group had shown its own photographs, unsigned, at 112 Greene Street: they hang on the north wall."],
+  "105":["Lots","The cut becomes paperwork: slivers of land bought at auction, a survey, a tract, a lease. The artists were part of this story too. Their lofts were the first stage of SoHo’s conversion into what it is now, and the books on the rest by the east wall tell that side."],
+  "104":["Blow-Out","Three ways of opening an institution to what is outside it: a seminar room’s windows shot out over photographs of the South Bronx; Michael Asher’s 1970 project in this college’s own gallery, open to the street day and night; a pier on the Hudson cut open in 1975, and its return as an outline in 2021."],
+  "103":["Mental Aerobics","Tina Girouard’s name for the group’s meetings. Eight artists showed together once, in March 1974, at 112 Greene Street, a block from FOOD, the restaurant some of them ran. Here each is met through what they made: glass that has to be walked around, timber laid on the floor, a sphere of cement, cloth hung from the ceiling, sleep in public places, two arcs of plywood. On the way out, Adrian Blackwell’s photographs of thirteen artists’ live-work spaces in Toronto, emptied on one day in 2000."],
+  "102":["Passage","The exhibition ends inside a boundary. A building in cloth, its doors, switches and radiator sewn at full size, crosses the room on the diagonal. The visitor walks through it and out to reception."],
+  "Courtyard":["Public","Shared space, now, at the Benton: a structure to sit, eat and meet in, open without a ticket. The exhibition’s meal and its reading group happen here."],
+  "133":["Open House","Two films in a cycle: the house split in two, and a dumpster on Greene Street made into a room."]
 };
 function roomNotes(){VIEWS.forEach(v=>{if(v.note)return;const r=ROOMS[v.id==="patio"?"Courtyard":v.id==="pavilion"?"133":v.id.split("-")[0]];
   if(r)v.note=`<p>${esc(r[0])}</p><p class="where">${esc(v.label)}</p><p class="long">${esc(r[1])}</p>`;});}
