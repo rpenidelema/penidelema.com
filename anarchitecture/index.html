@@ -4,10 +4,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Anarchitecture</title>
+<title>Gutter Space: Anarchitecture after the Cut</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet">
-<meta name="description" content="Anarchitecture. Installation plan for an exhibition at the Benton Museum of Art at Pomona College. Rodrigo Penide Lema.">
+<meta name="description" content="Gutter Space: Anarchitecture after the Cut. Installation plan for an exhibition at the Benton Museum of Art at Pomona College. Rodrigo Penide Lema.">
 <style>
 /* One look on purpose: white ground, black drawing, Arial at one small size. Single theme. */
 :root{--white:#fff;--black:#000;--grey:#8a8a8a;--block:#e9e9e9;--font:Arial,"Helvetica Neue",Helvetica,sans-serif;color-scheme:light}
@@ -164,7 +164,7 @@ body.open .corner{display:none}
 </style>
 </head>
 <body>
-<div class="corner"><p>Anarchitecture</p><p>Rodrigo Penide Lema</p></div>
+<div class="corner"><p>Gutter Space: Anarchitecture after the Cut</p><p>Rodrigo Penide Lema</p></div>
 <div class="corner-r" id="cr"><a href="#checklist" id="tolist">Checklist</a></div>
 
 <main>
@@ -311,8 +311,8 @@ const C={
   80:{pages:{n:209,nav:"arrows",cover:1,jpg:[1,2,3,4,5,6,8,16,17,22,27,30,43,59,60,61,62,63,64,67,68,69,83,84,88,90,95,96,97,98,99,115,118,129,154,158,161,162,173,204,208]},fr:"none",a:"Rosalyn Deutsche",t:"Evictions: Art and Spatial Politics",d:"1996",m:"Book",note:"Asks what art does when it takes the city, and eviction, as its subject",W:7,H:9},
   81:{cut:1,fr:"none",a:"Brian Wallis, ed.",t:"If You Lived Here: The City in Art, Theory, and Social Activism. A Project by Martha Rosler",d:"1991",m:"Book, reading copy",note:"Rosler’s 1989 Dia project on housing and homelessness, made with the people it was about",W:7,H:9},
 
-  "i-title":{intro:1,fr:"none",t:"The Afterlives of the Cut: Anarchitecture and Its Legacies",m:"Franklin Gothic Demi and Book"},
-  "i-vis":{intro:1,a:"Anarchitecture",t:"The list of mutations of the word, from the group’s pages in Flash Art, nos. 46–47, June 1974, p. 70",m:"Printed on the wall",s:"Each repeat about 58 × 32 in.",note:"Mock-up from the web scan of the spread. A print needs a proper scan of the page"}
+  "i-title":{intro:1,fr:"none",t:"Gutter Space: Anarchitecture after the Cut",m:"Franklin Gothic Demi and Book"},
+  "i-vis":{intro:1,a:"Anarchitecture",t:"The mutations of the word, written out by hand, after the group’s list in Flash Art, nos. 46–47, June 1974, p. 70",m:"Printed on the wall",s:"35 ft 2 in. × 12 ft, floor to ceiling"},
 };
 /* the eight CCA prints, as the CCA lists them: photographer, the CCA's description of each, object number. Only 005 is digitized by the CCA (shown from its scan); 69e–g are shown from Flash Art */
 {const DEP="Estate of Gordon Matta-Clark, on deposit at the Canadian Centre for Architecture, Montréal",GIFT="Canadian Centre for Architecture, Montréal, gift of the Estate of Gordon Matta-Clark",
@@ -413,8 +413,8 @@ function L103S(){ // 28 ft 4 in., the last wall before 102: Blackwell's thirteen
    at = where the + sits, in plan units (the plan drawing is 2350 x 1350, starting at 265, 405).
    Wall markers sit 22 units in front of the middle of the wall face, measured from the drawing. */
 const VIEWS=[
-  {id:"intro",label:"Reception 117, introductory wall",at:[699.6,1379],len:145,draw:drawReception,
-   note:`<p>Reception 117, introductory wall</p><p class="where">12 ft 1 in., opposite the entrance to 106</p><p class="where">Exhibition proposal for the Benton Museum of Art at Pomona College</p>`},
+  {id:"intro",label:"Reception 117, introductory wall",at:[973.3,1553.4],len:422,draw:drawReception,
+   note:`<p>Reception 117, introductory wall</p><p class="where">35 ft 2 in., the east wall of the reception, on the way in</p><p class="where">Exhibition proposal for the Benton Museum of Art at Pomona College</p>`},
   {id:"106-S",label:"106, south wall",at:[736.6,1266.5],len:188,h:180,min:[38,22],from:-4,items:()=>[at(1,21,60),at(82,54,60)]},
   {id:"106-E",label:"106, east wall",at:[878.3,1114.5],len:464,h:180,items:L106E},
   {id:"106-W",label:"106, west wall",at:[688,1159.8],len:343,h:180,items:L106W},
@@ -587,48 +587,37 @@ function onWall(s,vids){const box=s.parentNode;box.style.position="relative";
   place();const ro=new ResizeObserver(place);ro.observe(box);ro.observe(s);
   const mo=new MutationObserver(place);els.forEach(({g})=>mo.observe(g,{attributes:true,attributeFilter:["class"]}));
   return ()=>{ro.disconnect();mo.disconnect();els.forEach(({v})=>{v.pause();v.removeAttribute("src");v.load();v.remove();});};}
-/* reception 117: the 12'1" face opposite the entrance to 106, seen straight on. Inches from the left edge
-   and from the finished floor (y = -height). The whole face is covered, floor to ceiling, with the group's handwritten
-   list from Flash Art (p. 70), repeated; AN ARCHITECTURE is the one line set in full black. A clean white field is
-   cut out of it at eye level, and the title sits in the cut. No wall text: the introduction goes elsewhere. */
-const RC={L:145,H:144,top:146,cap:.74,tile:{w:58,src:"img/intro-list.png",ar:1123/620},
-  cut:{cy:62,pad:[7,6]},t1:5.4,t2:2.2};
+/* reception 117: the east wall of the reception, beside the 118 room, from the corridor line to the outer wall
+   (plan x 995.3, y 1395.1 to 1711.7), seen straight on. Inches from the left (north) end and from the floor (y = -height).
+   The whole face carries the handwritten panorama of the word's mutations, floor to ceiling; the title is laid over it. */
+const RC={L:422,H:144,top:146,cap:.74,img:{src:"img/intro-wall.png",ar:2172/724},cy:66,t1:15,t2:5.6};
 function drawReception(v){
-  const {L,H,top}=RC,mx=26,vx=-mx,vw=L+2*mx,vy=-top,vh=top+16,tw=RC.tile.w,th=tw/RC.tile.ar;
+  const {L,H,top}=RC,mx=40,vx=-mx,vw=L+2*mx,vy=-top,vh=top+18;
   const s=el("svg",{viewBox:`${vx} ${vy} ${vw} ${vh}`,role:"img","aria-label":v.label,class:"el rc"});
   const defs=el("defs",{},s);
-  // the tile, in a running bond so the repeat doesn't read as a grid
-  const pat=el("pattern",{id:"rcList",width:tw,height:2*th,patternUnits:"userSpaceOnUse",x:-7,y:-H},defs);
-  [[0,0],[-tw/2,th],[tw/2,th]].forEach(([x,y])=>el("image",{href:RC.tile.src,x,y,width:tw,height:th,preserveAspectRatio:"none"},pat));
   const cl=el("clipPath",{id:"rcFace"},defs);el("rect",{x:0,y:-H,width:L,height:H},cl);
   el("rect",{x:vx,y:vy,width:vw,height:vh,class:"bg"},s);
   const parts=[];const part=(k,p)=>{const g=el("g",{class:"e-work",tabindex:"0",role:"button","aria-label":C[k].t},p);parts.push([g,k]);return g;};
+  // the panorama, fitted to the face (it is 3:1, the face 2.93:1, so it is pressed 2% narrower, never cropped)
   const gw=part("i-vis",s);
   el("rect",{x:0,y:-H,width:L,height:H,style:"fill:#fff"},gw);
-  el("rect",{x:0,y:-H,width:L,height:H,style:"fill:url(#rcList)","clip-path":"url(#rcFace)"},gw);
+  el("image",{href:RC.img.src,x:0,y:-H,width:L,height:H,preserveAspectRatio:"none"},gw);
   el("path",{d:`M0 0 V${-top} M${L} 0 V${-top}`,class:"e-line"},s);
   el("line",{x1:vx,y1:0,x2:vx+vw,y2:0,class:"e-floor"},s);
-  // the cut: a white field sized to the title, centred at eye level
-  const gt=part("i-title",s),box=el("rect",{style:"fill:#fff"},gt),tg=el("g",{},gt);
-  const f1=RC.t1/RC.cap,f2=RC.t2/RC.cap,[px,py]=RC.cut.pad;
-  const t1=el("text",{class:"fd","text-anchor":"middle",style:`font-size:${f1}px;fill:#111`},tg);t1.textContent="The Afterlives of the Cut:";
-  const t2=el("text",{class:"fb","text-anchor":"middle",style:`font-size:${f2}px;fill:#111`},tg);t2.textContent="Anarchitecture and Its Legacies";
-  const gap=2.4,hh=RC.t1+gap+RC.t2,ytop=-(RC.cut.cy+hh/2);
-  t1.setAttribute("x",L/2);t1.setAttribute("y",ytop+RC.t1);t2.setAttribute("x",L/2);t2.setAttribute("y",ytop+RC.t1+gap+RC.t2);
-  const size=()=>{const w=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength())+2*px;
-    box.setAttribute("x",L/2-w/2);box.setAttribute("width",w);box.setAttribute("y",ytop-py);box.setAttribute("height",hh+2*py);RC._w=w;dims();};
+  // the title, laid over the handwriting at eye level
+  const gt=part("i-title",s),tg=el("g",{},gt);
+  const f1=RC.t1/RC.cap,f2=RC.t2/RC.cap,gap=4.5,hh=RC.t1+gap+RC.t2,ytop=-(RC.cy+hh/2);
+  const t1=el("text",{class:"fd","text-anchor":"middle",x:L/2,y:ytop+RC.t1,style:`font-size:${f1}px;fill:#111;stroke:#fff;stroke-width:2.4px;stroke-linejoin:round;paint-order:stroke`},tg);t1.textContent="Gutter Space";
+  const t2=el("text",{class:"fb","text-anchor":"middle",x:L/2,y:ytop+RC.t1+gap+RC.t2,style:`font-size:${f2}px;fill:#111;stroke:#fff;stroke-width:1.6px;stroke-linejoin:round;paint-order:stroke`},tg);t2.textContent="Anarchitecture after the Cut";
   // dimensions, on request
   const d=el("g",{class:"dims"},s);
-  const dims=()=>{d.innerHTML="";const ln=a=>el("path",{d:a,class:"dl"},d),tx=(x,y,t,anchor="middle")=>{const e=el("text",{x,y,"text-anchor":anchor},d);e.textContent=t;};
-    const w=RC._w||100,x0=L/2-w/2,x1=L/2+w/2,b0=RC.cut.cy-hh/2-py,b1=RC.cut.cy+hh/2+py;
-    ln(`M0 8 H${L} M0 6.8 V9.2 M${L} 6.8 V9.2`);tx(L/2,12.5,"12′1″ (145″), covered floor to ceiling");
-    ln(`M${x0} ${-b1-4} H${x1} M${x0} ${-b1-5.2} V${-b1-2.8} M${x1} ${-b1-5.2} V${-b1-2.8}`);tx(L/2,-b1-5.5,`cut ${w.toFixed(0)}″ × ${(b1-b0).toFixed(0)}″`);
-    const xh=-6;ln(`M${xh} 0 V${-H}`);[[H,H+"″ ceiling"],[b1,b1.toFixed(0)+"″ top of the cut"],[RC.cut.cy,RC.cut.cy+"″ centre"],[b0,b0.toFixed(0)+"″ bottom of the cut"]].forEach(([h,t])=>{ln(`M${xh-1.2} ${-h} H${xh+1.2}`);tx(xh-2,-h+.9,t,"end");});
-    tx(L+4,-H+th/2,`each repeat ${tw}″ × ${th.toFixed(1)}″`,"start");};
+  const ln=a=>el("path",{d:a,class:"dl"},d),tx=(x,y,t,anchor="middle")=>{const e=el("text",{x,y,"text-anchor":anchor},d);e.textContent=t;};
+  ln(`M0 8 H${L} M0 6.8 V9.2 M${L} 6.8 V9.2`);tx(L/2,13.5,"35′2″ (422″), covered floor to ceiling");
+  const xh=-8;ln(`M${xh} 0 V${-H}`);[[H,H+"″ ceiling"],[RC.cy,RC.cy+"″ centre of the title"]].forEach(([h,t])=>{ln(`M${xh-1.5} ${-h} H${xh+1.5}`);tx(xh-2.5,-h+1.2,t,"end");});
   picks=parts.map(([,k])=>k);
   parts.forEach(([g,k],i)=>{const go=()=>pick(i);g.addEventListener("click",go);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});});
   s.addEventListener("click",e=>{if(e.target.closest(".e-work"))return;leave();});
-  fit=()=>{const c=fitText(s,vw,vh,10);size();document.fonts&&document.fonts.load(`600 10px "Libre Franklin"`).then(size,()=>{});return c;};
+  fit=()=>fitText(s,vw,vh,10);
   return s;
 }
 /* clicking the wall, or the empty drawing, lets go of the work */
