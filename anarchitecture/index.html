@@ -590,8 +590,8 @@ function onWall(s,vids){const box=s.parentNode;box.style.position="relative";
   return ()=>{ro.disconnect();mo.disconnect();els.forEach(({v})=>{v.pause();v.removeAttribute("src");v.load();v.remove();});};}
 /* reception 117: the east wall of the reception, beside the 118 room, from the corridor line to the outer wall
    (plan x 995.3, y 1395.1 to 1711.7), seen straight on. Inches from the left (north) end and from the floor (y = -height).
-   The whole face carries the handwritten panorama of the word's mutations, floor to ceiling. A big white field is carved
-   out of its left half, and the title sits in it, heavy and large. */
+   The whole face carries the handwritten panorama of the word's mutations, floor to ceiling. The title is carved out of it
+   on the left, heavy and large, each letter with a wide white margin. */
 const RC={L:422,H:144,top:146,img:{src:"img/intro-wall.png",ar:2172/724},field:{x:14,w:196,b:16,t:128},pad:14};
 function drawReception(v){
   const {L,H,top}=RC,mx=40,vx=-mx,vw=L+2*mx,vy=-top,vh=top+18;
@@ -606,22 +606,29 @@ function drawReception(v){
   el("image",{href:RC.img.src,x:0,y:-H,width:L,height:H,preserveAspectRatio:"none"},gw);
   el("path",{d:`M0 0 V${-top} M${L} 0 V${-top}`,class:"e-line"},s);
   el("line",{x1:vx,y1:0,x2:vx+vw,y2:0,class:"e-floor"},s);
-  // the field carved out of the left half, and the title in it, set as large as the field allows
+  // the title carved out of the handwriting: each letter cut out with a wide white margin, not a box,
+  // so most of the panorama stays. GUTTER SPACE: fills the left part; the subtitle runs on one line below it.
   const F=RC.field,gt=part("i-title",s);
-  el("rect",{x:F.x,y:-F.t,width:F.w,height:F.t-F.b,style:"fill:#fff"},gt);
-  const tg=el("g",{},gt),tx0=F.x+RC.pad,tw=F.w-2*RC.pad;
-  const T=[["GUTTER","fh"],["SPACE:","fh"],["Anarchitecture","fh"],["after the Cut","fh"]].map(([t,c])=>{const e=el("text",{class:c,x:tx0,style:"font-size:10px;fill:#111"},tg);e.textContent=t;return e;});
-  const size=()=>{const m=T.map(e=>{e.style.fontSize="10px";return e.getComputedTextLength()||1;});
-    const big=10*tw/Math.max(m[0],m[1]),sm=10*tw/Math.max(m[2],m[3])*.62;
-    const cap=.72,lines=[[T[0],big],[T[1],big],[T[2],sm],[T[3],sm]];
-    const gaps=[0,big*.16,big*.34,sm*.2],hs=lines.map(([,f])=>f*cap);
-    const H0=hs.reduce((a,b)=>a+b,0)+gaps.reduce((a,b)=>a+b,0);let y=-(F.b+(F.t-F.b+H0)/2);
-    lines.forEach(([e,f],i)=>{y+=gaps[i]+f*cap;e.style.fontSize=f+"px";e.setAttribute("y",y);});};
+  // all the white margins go down first, then all the letters, so one line's margin never bites the next
+  const hg=el("g",{},gt),tg=el("g",{},gt),tx0=F.x+RC.pad,tw=F.w-2*RC.pad;
+  const W=["GUTTER","SPACE:","Anarchitecture after the Cut"];
+  const Hh=W.map(t=>{const e=el("text",{class:"fh",x:tx0,style:"font-size:10px;fill:#fff;stroke:#fff;stroke-linejoin:round;stroke-linecap:round"},hg);e.textContent=t;return e;});
+  const T=W.map(t=>{const e=el("text",{class:"fh",x:tx0,style:"font-size:10px;fill:#111"},tg);e.textContent=t;return e;});
+  const size=()=>{T.forEach(e=>e.style.fontSize="10px");
+    const m=T.map(e=>e.getComputedTextLength()||1),q=e=>{e.style.fontSize="10px";return e.getComputedTextLength()||1;};
+    const big=10*tw/Math.max(m[0],m[1]);
+    // the subtitle keeps the size it had when it was set on two lines ("Anarchitecture" / "after the Cut")
+    const probe=el("text",{class:"fh",style:"font-size:10px"},tg);probe.textContent="Anarchitecture";const wa=q(probe);probe.remove();
+    const sm=10*tw/wa*.62,cap=.72;
+    // its baseline stays where "after the Cut" sat; GUTTER SPACE: comes down to meet it
+    const H0=4*0+big*cap*2+big*.16+big*.34+sm*cap*2+sm*.2,yb=-(F.b+(F.t-F.b-H0)/2);
+    const y3=yb,y2=y3-sm*cap-big*.34,y1=y2-big*cap-big*.16;
+    [[0,big,y1],[1,big,y2],[2,sm,y3]].forEach(([i,f,y])=>{[T[i],Hh[i]].forEach(e=>{e.style.fontSize=f+"px";e.setAttribute("y",y);});Hh[i].style.strokeWidth=(f*(i<2?.34:.6))+"px";});};
   // dimensions, on request
   const d=el("g",{class:"dims"},s);
   const ln=a=>el("path",{d:a,class:"dl"},d),tx=(x,y,t,anchor="middle")=>{const e=el("text",{x,y,"text-anchor":anchor},d);e.textContent=t;};
   ln(`M0 8 H${L} M0 6.8 V9.2 M${L} 6.8 V9.2`);tx(L/2,13.5,"35′2″ (422″), covered floor to ceiling");
-  const xh=-8;ln(`M${xh} 0 V${-H}`);[[H,H+"″ ceiling"],[F.t,F.t+"″ top of the field"],[F.b,F.b+"″ bottom of the field"]].forEach(([h,t])=>{ln(`M${xh-1.5} ${-h} H${xh+1.5}`);tx(xh-2.5,-h+1.2,t,"end");});
+  const xh=-8;ln(`M${xh} 0 V${-H}`);[[H,H+"″ ceiling"]].forEach(([h,t])=>{ln(`M${xh-1.5} ${-h} H${xh+1.5}`);tx(xh-2.5,-h+1.2,t,"end");});
   picks=parts.map(([,k])=>k);
   parts.forEach(([g,k],i)=>{const go=()=>pick(i);g.addEventListener("click",go);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});});
   s.addEventListener("click",e=>{if(e.target.closest(".e-work"))return;leave();});
