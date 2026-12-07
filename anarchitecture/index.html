@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gutter Space: Anarchitecture after the Cut</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;900&display=swap" rel="stylesheet">
 <meta name="description" content="Gutter Space: Anarchitecture after the Cut. Installation plan for an exhibition at the Benton Museum of Art at Pomona College. Rodrigo Penide Lema.">
 <style>
 /* One look on purpose: white ground, black drawing, Arial at one small size. Single theme. */
@@ -155,6 +155,7 @@ body.open .corner{display:none}
 .rc .ink{fill:#23221F}
 .rc .fd{font-family:"Franklin Gothic Demi","Franklin Gothic Medium","Libre Franklin",Arial,sans-serif;font-weight:600}
 .rc .fb{font-family:"Franklin Gothic Book","Libre Franklin",Arial,sans-serif;font-weight:400}
+.rc .fh{font-family:"Libre Franklin","Arial Black",Arial,sans-serif;font-weight:900}
 .rc .tbar{fill:#9b978d}
 .rc .dims{display:none;fill:var(--grey)}
 .rc.showdims .dims{display:inline}
@@ -589,8 +590,9 @@ function onWall(s,vids){const box=s.parentNode;box.style.position="relative";
   return ()=>{ro.disconnect();mo.disconnect();els.forEach(({v})=>{v.pause();v.removeAttribute("src");v.load();v.remove();});};}
 /* reception 117: the east wall of the reception, beside the 118 room, from the corridor line to the outer wall
    (plan x 995.3, y 1395.1 to 1711.7), seen straight on. Inches from the left (north) end and from the floor (y = -height).
-   The whole face carries the handwritten panorama of the word's mutations, floor to ceiling; the title is laid over it. */
-const RC={L:422,H:144,top:146,cap:.74,img:{src:"img/intro-wall.png",ar:2172/724},cy:66,t1:15,t2:5.6};
+   The whole face carries the handwritten panorama of the word's mutations, floor to ceiling. A big white field is carved
+   out of its left half, and the title sits in it, heavy and large. */
+const RC={L:422,H:144,top:146,img:{src:"img/intro-wall.png",ar:2172/724},field:{x:14,w:196,b:16,t:128},pad:14};
 function drawReception(v){
   const {L,H,top}=RC,mx=40,vx=-mx,vw=L+2*mx,vy=-top,vh=top+18;
   const s=el("svg",{viewBox:`${vx} ${vy} ${vw} ${vh}`,role:"img","aria-label":v.label,class:"el rc"});
@@ -604,20 +606,26 @@ function drawReception(v){
   el("image",{href:RC.img.src,x:0,y:-H,width:L,height:H,preserveAspectRatio:"none"},gw);
   el("path",{d:`M0 0 V${-top} M${L} 0 V${-top}`,class:"e-line"},s);
   el("line",{x1:vx,y1:0,x2:vx+vw,y2:0,class:"e-floor"},s);
-  // the title, laid over the handwriting at eye level
-  const gt=part("i-title",s),tg=el("g",{},gt);
-  const f1=RC.t1/RC.cap,f2=RC.t2/RC.cap,gap=4.5,hh=RC.t1+gap+RC.t2,ytop=-(RC.cy+hh/2);
-  const t1=el("text",{class:"fd","text-anchor":"middle",x:L/2,y:ytop+RC.t1,style:`font-size:${f1}px;fill:#111;stroke:#fff;stroke-width:2.4px;stroke-linejoin:round;paint-order:stroke`},tg);t1.textContent="Gutter Space";
-  const t2=el("text",{class:"fb","text-anchor":"middle",x:L/2,y:ytop+RC.t1+gap+RC.t2,style:`font-size:${f2}px;fill:#111;stroke:#fff;stroke-width:1.6px;stroke-linejoin:round;paint-order:stroke`},tg);t2.textContent="Anarchitecture after the Cut";
+  // the field carved out of the left half, and the title in it, set as large as the field allows
+  const F=RC.field,gt=part("i-title",s);
+  el("rect",{x:F.x,y:-F.t,width:F.w,height:F.t-F.b,style:"fill:#fff"},gt);
+  const tg=el("g",{},gt),tx0=F.x+RC.pad,tw=F.w-2*RC.pad;
+  const T=[["GUTTER","fh"],["SPACE:","fh"],["Anarchitecture","fh"],["after the Cut","fh"]].map(([t,c])=>{const e=el("text",{class:c,x:tx0,style:"font-size:10px;fill:#111"},tg);e.textContent=t;return e;});
+  const size=()=>{const m=T.map(e=>{e.style.fontSize="10px";return e.getComputedTextLength()||1;});
+    const big=10*tw/Math.max(m[0],m[1]),sm=10*tw/Math.max(m[2],m[3])*.62;
+    const cap=.72,lines=[[T[0],big],[T[1],big],[T[2],sm],[T[3],sm]];
+    const gaps=[0,big*.16,big*.34,sm*.2],hs=lines.map(([,f])=>f*cap);
+    const H0=hs.reduce((a,b)=>a+b,0)+gaps.reduce((a,b)=>a+b,0);let y=-(F.b+(F.t-F.b+H0)/2);
+    lines.forEach(([e,f],i)=>{y+=gaps[i]+f*cap;e.style.fontSize=f+"px";e.setAttribute("y",y);});};
   // dimensions, on request
   const d=el("g",{class:"dims"},s);
   const ln=a=>el("path",{d:a,class:"dl"},d),tx=(x,y,t,anchor="middle")=>{const e=el("text",{x,y,"text-anchor":anchor},d);e.textContent=t;};
   ln(`M0 8 H${L} M0 6.8 V9.2 M${L} 6.8 V9.2`);tx(L/2,13.5,"35′2″ (422″), covered floor to ceiling");
-  const xh=-8;ln(`M${xh} 0 V${-H}`);[[H,H+"″ ceiling"],[RC.cy,RC.cy+"″ centre of the title"]].forEach(([h,t])=>{ln(`M${xh-1.5} ${-h} H${xh+1.5}`);tx(xh-2.5,-h+1.2,t,"end");});
+  const xh=-8;ln(`M${xh} 0 V${-H}`);[[H,H+"″ ceiling"],[F.t,F.t+"″ top of the field"],[F.b,F.b+"″ bottom of the field"]].forEach(([h,t])=>{ln(`M${xh-1.5} ${-h} H${xh+1.5}`);tx(xh-2.5,-h+1.2,t,"end");});
   picks=parts.map(([,k])=>k);
   parts.forEach(([g,k],i)=>{const go=()=>pick(i);g.addEventListener("click",go);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});});
   s.addEventListener("click",e=>{if(e.target.closest(".e-work"))return;leave();});
-  fit=()=>fitText(s,vw,vh,10);
+  fit=()=>{const c=fitText(s,vw,vh,10);size();document.fonts&&document.fonts.load(`900 10px "Libre Franklin"`).then(size,()=>{});return c;};
   return s;
 }
 /* clicking the wall, or the empty drawing, lets go of the work */
