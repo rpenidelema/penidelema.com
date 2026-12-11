@@ -43,8 +43,9 @@ main{min-height:100%;display:flex;align-items:center;justify-content:center;padd
 .tomb p{margin:0}
 .tomb .t{font-style:italic}
 .tomb .long{margin-top:14px;max-width:38ch}
+.tomb:has(.long){max-width:min(660px,calc(100vw - 48px))}.tomb:has(.long) .long{max-width:none}
 .tomb .where{color:var(--grey)}
-.wallbox{min-height:100vh;min-height:100svh;box-sizing:border-box;padding-block:64px 200px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));display:flex;justify-content:safe center;align-items:center;overflow-x:auto}
+.wallbox{min-height:100vh;min-height:100svh;box-sizing:border-box;padding-block:64px max(200px,calc(var(--tombh,0px) + 40px));padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));display:flex;justify-content:safe center;align-items:center;overflow-x:auto}
 .wallbox svg{display:block;width:min(1800px,100%);height:auto;min-width:560px;overflow:visible}
 .e-line{stroke:var(--black);stroke-width:1px;vector-effect:non-scaling-stroke;fill:none}
 .e-floor{stroke:var(--black);stroke-width:2px;vector-effect:non-scaling-stroke}
@@ -100,7 +101,7 @@ main{min-height:100%;display:flex;align-items:center;justify-content:center;padd
 .el .edge{stroke:#111;stroke-width:1.6px;vector-effect:non-scaling-stroke;fill:none}
 .el .shade{stroke:rgba(0,0,0,.12);stroke-width:.6px;vector-effect:non-scaling-stroke;fill:none}
 .el .glab{cursor:pointer}
-.wallbox svg.el{max-height:calc(100vh - 270px);overflow:hidden}
+.wallbox svg.el{max-height:calc(100vh - 134px - max(200px,calc(var(--tombh,0px) + 40px)));overflow:hidden}
 .wallbox svg.top{width:auto;min-width:0;height:min(calc(100vh - 190px),820px);max-width:100%}
 .tomb .tb+.tb{margin-top:14px}
 .tomb .n{color:var(--grey)}
@@ -225,7 +226,7 @@ const DAY=n=>({a:GMC,t:"Day’s End, Pier 52."+n,d:"1975, printed 1977",m:"Gelat
 const EV=(i,name)=>({a:ABL,t:`${name} Space (#${i} from Evicted May 1, 2000 [9 Hanna Ave.])`,d:"2001",s:"60 × 75 cm",L:29.5,F:[35,30]});
 const C={
   1:{a:GMC,t:"Note Card",d:"c. 1973–74",L:6,F:[12,10],frame:"thin"},
-  82:{a:GMC,t:"Anarchitecture",tx:"(the opening at 112 Greene Street)",d:"1974",m:"Photograph",note:"New, loan to request; size and lender to confirm",W:14,H:10.5,F:[20,16.5]},
+  82:{a:GMC,t:"Anarchitecture",tx:"(the opening at 112 Greene Street)",d:"1974",m:"Photograph",note:"New, loan to request; size and lender to confirm",W:30,H:22.5,F:[38,30.5]},
   2:{a:GMC,t:"North West",d:"1975",m:"Cibachrome print mounted on board",s:"17 × 15 1/2 in. (43.2 × 39.4 cm)",note:"Signed, titled and dated on the reverse",L:17,F:[22,20.5]},
   3:{a:GMC,t:"South East",d:"1975",m:"Cibachrome print mounted on board",s:"17 × 15 1/2 in. (43.2 × 39.4 cm)",note:"Signed and titled on the reverse",L:17,F:[22,20.5]},
   4:SPL(""),5:SPL(1),6:SPL(2),7:SPL(3),8:SPL(4),9:SPL(5),10:SPL(6),11:SPL(7),12:SPL(8),13:SPL(9),
@@ -271,8 +272,8 @@ const C={
   61:{a:HAM,t:"Day’s End",d:"2014–21",m:"Photograph",note:"The sculpture: 52 × 325 × 65 ft. (15.9 × 99 × 20 m)",L:30,F:[36,26]},
   62:{fr:"none",a:HAR,t:"Untitled",d:"1976",m:"Two right triangles, glass",s:"Each 72 × 24 × 1/2 in. (182.9 × 61 × 1.3 cm)",note:"Its own zone, out into the room",W:60,H:72},
   63:{fr:"none",a:HAR,t:"Untitled",d:"1975",s:"60 × 24 × 54 in. (152.4 × 61 × 137.2 cm)",note:"Its own zone, out into the room",W:60,H:24},
-  64:{a:"Mimmo Capone",t:"Photograph of Suzanne Harris, Between Force & Form",d:"1978",L:20,F:[26,22]},
-  "64b":{a:"Mimmo Capone",t:"Photograph of Suzanne Harris, Between Force & Form",d:"1978",img:"64-2",L:20,F:[26,22]},
+  64:{a:"Mimmo Capone",t:"Photograph of Suzanne Harris, Between Force & Form",d:"1978",L:28,F:[35,30]},
+  "64b":{a:"Mimmo Capone",t:"Photograph of Suzanne Harris, Between Force & Form",d:"1978",img:"64-2",L:28,F:[35,30]},
   65:{a:"Richard Wilson",t:"20:50",tx:"(proposal two: reinstallation)",lk:"Proposal two: reinstallation of Richard Wilson’s 20:50",d:"1987",m:"Used sump oil, steel",s:"Dimensions variable",note:"The fallback for 102 if the commission cannot be made: the existing work reinstalled, which keeps the same argument, the visitor inside the boundary",L:40},
   66:{cut:1,a:"Rirkrit Tiravanija",t:"Untitled (free/still)",d:"1992/1995/2007/2011–",m:"Refrigerator, table, chairs, wood, drywall, food and other materials",s:"Dimensions variable",cr:"MoMA PS1",W:40,H:28},
   67:{a:GMC,t:"Splitting",d:"1974",m:"Super 8mm film on HD video, black and white and color, silent, 10:50",video:"video/67.mp4",W:32,H:18,views:[{cap:"Film"}]},
@@ -294,7 +295,7 @@ const C={
   /* ---------- additions, 2026-11-27: the group, its setting, and a counter-voice ---------- */
   69:{a:"Anarchitecture group",t:"Anarchitecture",d:"1974",m:"Gelatin silver prints",s:"16 × 20 in. (40.6 × 50.8 cm) each",cr:"Estate of Gordon Matta-Clark on deposit at the Canadian Centre for Architecture, Montréal",note:"New, loan to request. Eight of the thirty-three photographs in the CCA’s Anarchitecture file. The group showed photographs like these anonymously at 112 Greene Street, 9 to 20 March 1974. 69b is by Suzanne Harris, hung beside Matta-Clark’s photograph of the same subject; 69e to 69g are also on the group’s pages in Flash Art that June",W:113,H:47},
   70:{a:"Richard Landry",t:"Floor Section Cutting",d:"1972",m:"Black and white photograph",s:"8 × 10 in.",cr:"White Columns Archives, to confirm",note:"New, loan to request. Matta-Clark cutting the floor at 112 Greene Street, seen by another member of the group",W:10,H:8,F:[17,14]},
-  71:{a:"Richard Landry",t:"Floor Section Cutting with Photographs of Hole on Site",tx:"(installation view, 112 Greene Street, 1972)",d:"1972",m:"Black and white photograph",s:"Size to confirm",cr:"White Columns Archives, to confirm",note:"New, loan to request",L:10,F:[17,17]},
+  71:{a:"Richard Landry",t:"Floor Section Cutting with Photographs of Hole on Site",tx:"(installation view, 112 Greene Street, 1972)",d:"1972",m:"Black and white photograph",s:"Size to confirm",cr:"White Columns Archives, to confirm",note:"New, loan to request",L:24,F:[31,31]},
   72:{fr:"none",a:"Richard Nonas",t:"Timber floor piece",d:"1972",m:"Timber",note:"New, loan to request. One of the pieces from his show at 112 Greene Street, December 1972 (Tank Top, Dead Fall, Sump, Dry Well), to choose with the estate. Drawn at about 6 ft square. Weight on the floor, against Harris’s suspended glass",W:72,H:20,scene:"nonas",views:[{img:"72",cap:"Photograph"},{cap:"Drawn in 103"}]},
   73:{fr:"none",a:"Jene Highstein",t:"A sphere from the Black Sphere series",d:"1976–77",m:"Cement over an armature",s:"About 6 ft diameter",note:"New, loan to request. Work to choose with the estate; floor loading to check",W:72,H:72,scene:"sphere",views:[{img:"73",cap:"Photograph"},{cap:"Drawn in 103"}]},
   74:{fr:"none",a:"Laurie Anderson",t:"Institutional Dream Series: Night Court, 100 Centre Street, December 29, 1972, 10:30 pm–1 am",d:"1972",m:"Photograph and text, printed on board",cr:"Courtesy of the artist",note:"New, loan to request. She slept in public places to see whether they changed her dreams. A court is an institution’s edge, slept through",W:24,H:18},
@@ -302,10 +303,10 @@ const C={
   76:{a:"Richard Landry",t:"Tina Girouard, Carol Goodden and Gordon Matta-Clark in front of the closed-down bodega that became FOOD",d:"1971",m:"Black and white photograph, altered by Gordon Matta-Clark",s:"8 × 10 in.",cr:"Lender to confirm",note:"New, loan to request",W:8,H:10,F:[14,17]},
   77:{cut:1,a:"Carol Goodden",t:"Photographs of FOOD under construction",d:"1971",m:"Photographs",cr:"Collection of the artist, to confirm",note:"New, loan to request. Goodden co-founded FOOD and ran it; some sources give her name as Caroline. Two of her photographs of the building work are known so far (77a, 77b). White Columns also lent four 7 × 5 in. prints of FOOD under construction to its FOOD exhibition in 1998, still to identify",W:24,H:11},
   // each is its own photograph, named by what it shows until it has a title; no image here yet, so the object view sets out what is known
-  83:{a:"Bernard Kirschenbaum",t:"Plywood Arcs",d:"1973",m:"Photograph",s:"Size to confirm",cr:"White Columns Archives, to confirm",note:"New, loan to request. Two parallel arcs of plywood, 50 ft long, their curves plotted by computer. Kirschenbaum was the eighth artist in the 1974 Anarchitecture show",W:10,H:8,F:[17,14]},
+  83:{a:"Bernard Kirschenbaum",t:"Plywood Arcs",d:"1973",m:"Photograph",s:"Size to confirm",cr:"White Columns Archives, to confirm",note:"New, loan to request. Two parallel arcs of plywood, 50 ft long, their curves plotted by computer. Kirschenbaum was the eighth artist in the 1974 Anarchitecture show",W:30,H:24,F:[38,32]},
   84:{fr:"none",a:GMC,t:"Bronx Floor",d:"1972",m:"Wood, linoleum, black and white photographs",s:"24 3/4 × 39 3/8 × 9 1/2 in. (63 × 100 × 24 cm)",cr:"mumok, Museum moderner Kunst Stiftung Ludwig Wien, formerly Hahn Collection, Cologne",note:"New, loan to request. A section cut through the floor of an abandoned Bronx building, shown with photographs of the cut. Beside Landry’s photographs of the floor cut at 112 Greene Street the same year",W:39.4,H:24.8},
   "77a":{cut:1,of:77,a:"Carol Goodden",t:"Photographs of FOOD under construction",tx:"(Tina Girouard hauling rubbish out, with Glaza)",dsc:"Tina Girouard hauling rubbish out, with Glaza",d:"1971",m:"Photograph",s:"Size to confirm",cr:"Collection of the artist, to confirm",ref:"Published 2012",note:"Published by the SoHo Memory Project with Goodden’s interview, as “photo: Carol Goodden”",url:"https://sohomemory.org/interview-with-carol-goodden-about-food/",urlt:"See it on the SoHo Memory Project",W:4.75,H:6.2,F:[9,11]},
-  85:{a:"Photographer to confirm",t:"FOOD, Prince and Wooster Streets",d:"c. 1972",m:"Black and white photograph",s:"Size to confirm",cr:"Lender to confirm",note:"New, loan to request. The restaurant open, its sign over the corner door",W:7,H:6,F:[11,10]},
+  85:{a:"Photographer to confirm",t:"FOOD, Prince and Wooster Streets",d:"c. 1972",m:"Black and white photograph",s:"Size to confirm",cr:"Lender to confirm",note:"New, loan to request. The restaurant open, its sign over the corner door",W:24,H:20.5,F:[31,27.5]},
   "77b":{cut:1,of:77,a:"Carol Goodden",t:"Photographs of FOOD under construction",tx:"(Gordon Matta-Clark and Philip Glass in dust masks)",dsc:"Gordon Matta-Clark and Philip Glass in dust masks",d:"1971",m:"Photograph",s:"Size to confirm",cr:"Collection of the artist, to confirm",ref:"Described 2025",note:"Image not available: Goodden showed this photograph to Lucien Smith when he revived FOOD in 2025; it has not been published. Photographer to confirm",url:"https://culturedmag.com/article/2025/02/25/lucien-smith-food-restaurant-new-york/",urlt:"Read about it in Cultured",W:7,H:4.75,F:[11,9]},
   78:{a:GMC,t:"Food",d:"1972",m:"16mm film on HD video, black and white, sound, 43:00",note:"New, loan to request from Electronic Arts Intermix. Camera and sound: Robert Frank, Suzanne Harris, Gordon Matta-Clark, Danny Seymour. The group’s restaurant, and the only sound in the cycle",video:"",W:32,H:18,views:[{cap:"Still"}]},
   79:{pages:{n:112,nav:"arrows",cover:1,jpg:[9,10,39,72,73]},fr:"none",a:"Sharon Zukin",t:"Loft Living: Culture and Capital in Urban Change",d:"1982",m:"Book",note:"The counter-voice: artists’ lofts as the first stage of SoHo’s conversion into the neighbourhood it is now",W:6,H:9},
@@ -313,16 +314,16 @@ const C={
   81:{cut:1,fr:"none",a:"Brian Wallis, ed.",t:"If You Lived Here: The City in Art, Theory, and Social Activism. A Project by Martha Rosler",d:"1991",m:"Book, reading copy",note:"Rosler’s 1989 Dia project on housing and homelessness, made with the people it was about",W:7,H:9},
 
   /* ---------- additions, 2026-12-09: women of the circle, 1972–73, and a third proposal for 102 ---------- */
-  86:{a:"Alice Aycock",t:"Maze",d:"1972",m:"Photograph",s:"Size to confirm",cr:"Lender to confirm",note:"New, loan to request. Built at the Gibney Farm, New Kingston, Pennsylvania. Shown as a photograph in her first solo show, 112 Greene Street, April 20 to May 2, 1974",L:10,F:[17,14]},
-  87:{a:"Alice Aycock",t:"Low Building with Dirt Roof (for Mary)",d:"1973",m:"Photograph",s:"Size to confirm",cr:"Lender to confirm",note:"New, loan to request. Shown as a photograph in her first solo show, 112 Greene Street, 1974",L:10,F:[17,14]},
+  86:{a:"Alice Aycock",t:"Maze",d:"1972",m:"Photograph",s:"Size to confirm",cr:"Lender to confirm",note:"New, loan to request. Built at the Gibney Farm, New Kingston, Pennsylvania. Shown as a photograph in her first solo show, 112 Greene Street, April 20 to May 2, 1974",L:30,F:[38,30]},
+  87:{a:"Alice Aycock",t:"Low Building with Dirt Roof (for Mary)",d:"1973",m:"Photograph",s:"Size to confirm",cr:"Lender to confirm",note:"New, loan to request. Shown as a photograph in her first solo show, 112 Greene Street, 1974",L:30,F:[38,30]},
   88:{a:"Mary Miss",t:"Untitled",tx:"(Battery Park landfill)",d:"1973",m:"Photograph",s:"Size to confirm",cr:"Lender to confirm",note:"New, loan to request. Five plank walls, each 5 ft 6 in. × 12 ft, set 50 ft apart on the landfill that became Battery Park City, circles cut through them",L:10,F:[17,14]},
   "88b":{a:"Mary Miss",t:"Untitled",tx:"(Battery Park landfill)",d:"1973",m:"Photograph",s:"Size to confirm",cr:"Lender to confirm",img:"88-2",note:"New, loan to request. The same walls from above",L:10,F:[17,14]},
   /* cut 2026-12-10, his decision */
   89:{cut:1,a:"Mierle Laderman Ukeles",t:"Washing/Tracks/Maintenance: Outside",d:"1973",m:"Photographs",s:"Size to confirm",cr:"Lender to confirm",note:"New, loan to request. Performed at the Wadsworth Atheneum, Hartford, July 23, 1973",L:16,F:[22,18]},
-  90:{a:"Trisha Brown",t:"Roof Piece",tx:"(photograph by Babette Mangolte)",d:"1973",m:"Gelatin silver print",s:"Size to confirm",cr:"Photograph © Babette Mangolte; lender to confirm",note:"New, loan to request. Restaged June 24, 1973, on the roofs from 420 West Broadway to 35 White Street; Mangolte photographed the performance of July 1. North wall of 103, after the photograph of FOOD",L:48,F:[54,41]},
+  90:{a:"Trisha Brown",t:"Roof Piece",tx:"(photograph by Babette Mangolte)",d:"1973",m:"Gelatin silver print",cr:"Photograph © Babette Mangolte; lender to confirm",note:"New, loan to request. Restaged June 24, 1973, on the roofs from 420 West Broadway to 35 White Street; Mangolte photographed the performance of July 1. North wall of 103, after the photograph of FOOD",L:48,F:[54,41]},
   "p-almarcegui":{prop:1,a:"Lara Almarcegui",t:"Proposal three: new commission",lk:"Proposal three: new commission by Lara Almarcegui",m:"The construction materials of room 102, in heaps",s:"Dimensions variable",note:"Working option, after her Construction Rubble of Secession’s Main Hall (2010) and of TENT’s Central Space (2011): the quantities of each material the room is built from, worked out from the Benton’s drawings, laid on its floor in heaps. The way from 103 to reception stays clear along the east side",scene:"almarcegui",W:40,H:28},
   "p-secession":{prop:1,prec:1,a:"Lara Almarcegui",t:"Construction Rubble of Secession’s Main Hall",d:"2010",m:"Brick, terrazzo, plaster and other building materials",s:"Dimensions variable",cr:"Secession, Vienna",W:40,H:28},
-  91:{a:"Rachel Whiteread",t:"House",d:"1993",m:"Photograph",s:"Size to confirm",cr:"Lender to confirm",img:"p-whiteread",note:"New, loan to request. The cast of the inside of 193 Grove Road, London, the last house of its terrace; commissioned by Artangel and demolished January 11, 1994",L:20,F:[26,20]},
+  91:{a:"Rachel Whiteread",t:"House",d:"1993",m:"Photograph",s:"Size to confirm",cr:"Lender to confirm",img:"p-whiteread",note:"New, loan to request. The cast of the inside of 193 Grove Road, London, the last house of its terrace; commissioned by Artangel and demolished January 11, 1994",L:36,F:[44,34]},
   92:{a:"Monica Bonvicini",t:"Plastered",d:"1998",m:"Photograph",s:"Size to confirm",cr:"Lender to confirm",img:"p-bonvicini",note:"New, loan to request. A gallery floor of plasterboard over polystyrene, cracked by the visitors who walked on it",L:20,F:[26,20]},
 
   "i-title":{intro:1,fr:"none",t:"Gutter Space: Anarchitecture after the Cut",m:"Franklin Gothic Demi and Book"},
@@ -409,7 +410,7 @@ function L104(){ // 30'4", read east to west: left to right facing south. Window
     [Math.max(W(88),W("88b")),x=>{const m=Math.max(W(88),W("88b"))/2,[,h1]=osz(88),[,h2]=osz("88b");
       return [at(88,x+m,60+(h2+pg)/2,{grp:"miss",go:0,gh:"Top to bottom"}),at("88b",x+m,60-(h1+pg)/2,{grp:"miss",go:1})];}],
     [W(59)+pg+sw,x=>[at(59,x+W(59)/2,60,{grp:"hammons",go:0}),at(61,x+W(59)+pg+sw/2,top-h61/2,{grp:"hammons",go:1}),
-      at(60,x+W(59)+pg+sw/2,top-h61-pg-h60/2,{grp:"hammons",go:2,gh:"Left to right; the photographs top to bottom"})]]],182);}
+      at(60,x+W(59)+pg+sw/2,top-h61-pg-h60/2,{grp:"hammons",go:2,gh:"Left to right; the photographs top to bottom"})]]],182,12);} // gaps of 12 in.: with Bonvicini and Miss added, 16 pushed the last label past the wall's end
 const L103N=()=>{ // the group beyond the 1974 show: Kirschenbaum's arcs at 112 Greene Street; Aycock's two buildings, shown there in 1974; then FOOD, the restaurant: Landry's photograph
   // of three of them outside the bodega that became it, and the restaurant open; then Trisha Brown's Roof Piece across the SoHo roofs, 1973
   const W=k=>osz(k)[0];
@@ -487,6 +488,8 @@ VIEWS.forEach(v=>{if(v.noplus)return;
 });
 
 const page=document.getElementById("page"),body=document.getElementById("pagebody"),tomb=document.getElementById("tomb"),cr=document.getElementById("cr");
+// keep the hang clear of the card in the corner: the wall leaves room below for it, however long the room text
+new ResizeObserver(()=>document.documentElement.style.setProperty("--tombh",(tomb.innerHTML&&getComputedStyle(tomb).position==="fixed"?tomb.offsetHeight:0)+"px")).observe(tomb);
 let current=null,sel=-1,picks=[],lastKey=null,prevView=null,fit=null;
 
 function tombLines(k,open){const c=C[k];
