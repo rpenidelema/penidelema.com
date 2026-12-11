@@ -193,6 +193,8 @@ body.open .corner{display:none}
         <path class="z d" d="M548 1105.8 L564 1130.2 L343 1274.2 L327 1249.8 Z"/>
         <!-- courtyard: Blackwell commission (proposal), set back from the patio entrance -->
         <rect class="z d" x="1276" y="762" width="90" height="63"/>
+        <!-- courtyard: Mangolte's photograph of Trisha Brown's Roof Piece, under the portico on the gallery's east wall -->
+        <path class="z s" d="M923 770 V810"/>
         <!-- 133: projection on the east display wall, bench parallel to it -->
         <path class="z s" d="M1878 812 V956"/>
         <rect class="z" x="1795" y="857" width="14" height="54"/>
@@ -217,7 +219,7 @@ body.open .corner{display:none}
      no picture gives the proportion). Pictures live in img/<number>.jpg.
      views = what the object view offers, in order.
    ===================================================================== */
-const IMG={"14":[1600,1213],"83":[1536,1255],"85":[342,292],"p-isonomia":[1600,856],"71":[1589,1600],"25":[1600,1161],"69a":[1400,1118],"70":[1500,1011],"72":[1600,1039],"73":[919,597],"76":[452,590],"79":[251,400],"80":[389,500],"82":[700,525],"p-notebook":[1000,785],"p-contact":[1600,1005],"p-contact-1":[600,754],"p-contact-2":[600,631],"p-contact-3":[600,686],"p-girouard":[838,1024],"41a":[829,429],"69e":[289,205],"69f":[295,169],"69g":[295,203],"1":[1600,1271],"10":[748,615],"11":[444,618],"12":[339,490],"13":[781,642],"15":[1406,1050],"16":[1024,907],"17":[792,640],"18":[796,646],"19":[512,636],"2":[922,1024],"20":[516,642],"21":[1411,1168],"22":[1007,862],"23":[656,469],"24":[1500,1000],"26":[1400,901],"27":[1600,1294],"28":[843,685],"29":[1600,1288],"3":[927,1024],"30":[843,685],"31":[1090,1040],"32":[1600,1280],"33":[1008,806],"34":[1600,1280],"35":[1600,1297],"36":[755,470],"37":[1457,931],"38":[1600,992],"39":[728,419],"4":[449,613],"40":[238,222],"43":[1600,1077],"44":[1335,1080],"45":[1600,1040],"46":[899,1080],"47":[929,1080],"48":[917,1080],"49":[954,1080],"5":[759,616],"50":[1060,1080],"51":[985,1080],"52":[951,1080],"53":[921,1080],"54":[970,1080],"55":[1600,976],"56":[1600,617],"57":[1600,1512],"58":[1080,850],"59":[1496,1166],"6":[853,614],"60":[1600,1066],"61":[1600,1066],"62":[843,1195],"63":[1600,1240],"64-2":[1500,1105],"64":[1500,1154],"65":[1600,1275],"7":[426,619],"8":[786,571],"9":[733,613]};
+const IMG={"86":[1500,1182],"87":[1600,1050],"88":[1600,1073],"88-2":[1600,1072],"90":[1326,969],"p-secession":[1600,819],"p-whiteread":[1600,958],"p-bonvicini":[1600,767],"14":[1600,1213],"83":[1536,1255],"85":[342,292],"p-isonomia":[1600,856],"71":[1589,1600],"25":[1600,1161],"69a":[1400,1118],"70":[1500,1011],"72":[1600,1039],"73":[919,597],"76":[452,590],"79":[251,400],"80":[389,500],"82":[700,525],"p-notebook":[1000,785],"p-contact":[1600,1005],"p-contact-1":[600,754],"p-contact-2":[600,631],"p-contact-3":[600,686],"p-girouard":[838,1024],"41a":[829,429],"69e":[289,205],"69f":[295,169],"69g":[295,203],"1":[1600,1271],"10":[748,615],"11":[444,618],"12":[339,490],"13":[781,642],"15":[1406,1050],"16":[1024,907],"17":[792,640],"18":[796,646],"19":[512,636],"2":[922,1024],"20":[516,642],"21":[1411,1168],"22":[1007,862],"23":[656,469],"24":[1500,1000],"26":[1400,901],"27":[1600,1294],"28":[843,685],"29":[1600,1288],"3":[927,1024],"30":[843,685],"31":[1090,1040],"32":[1600,1280],"33":[1008,806],"34":[1600,1280],"35":[1600,1297],"36":[755,470],"37":[1457,931],"38":[1600,992],"39":[728,419],"4":[449,613],"40":[238,222],"43":[1600,1077],"44":[1335,1080],"45":[1600,1040],"46":[899,1080],"47":[929,1080],"48":[917,1080],"49":[954,1080],"5":[759,616],"50":[1060,1080],"51":[985,1080],"52":[951,1080],"53":[921,1080],"54":[970,1080],"55":[1600,976],"56":[1600,617],"57":[1600,1512],"58":[1080,850],"59":[1496,1166],"6":[853,614],"60":[1600,1066],"61":[1600,1066],"62":[843,1195],"63":[1600,1240],"64-2":[1500,1105],"64":[1500,1154],"65":[1600,1275],"7":[426,619],"8":[786,571],"9":[733,613]};
 const GMC="Gordon Matta-Clark",DIV="John Divola",BAL="Lewis Baltz",ABL="Adrian Blackwell",HAM="David Hammons",ASH="Michael Asher",HAR="Suzanne Harris",HOG="Martin Hogue";
 const BENTON="Benton Museum of Art at Pomona College";
 const SPL=n=>({a:GMC,t:"Splitting"+(n?" "+n:""),d:"1974",m:"Photograph",s:"10 × 8 1/8 in. (25.4 × 20.7 cm)",L:10,F:[17,14]});
@@ -315,9 +317,10 @@ const C={
   /* ---------- additions, 2026-12-09: women of the circle, 1972–73, and a third proposal for 102 ---------- */
   86:{a:"Alice Aycock",t:"Maze",d:"1972",m:"Photograph",s:"Size to confirm",cr:"Lender to confirm",note:"New, loan to request. Built at the Gibney Farm, New Kingston, Pennsylvania. Shown as a photograph in her first solo show, 112 Greene Street, April 20 to May 2, 1974",L:10,F:[17,14]},
   87:{a:"Alice Aycock",t:"Low Building with Dirt Roof (for Mary)",d:"1973",m:"Photograph",s:"Size to confirm",cr:"Lender to confirm",note:"New, loan to request. Shown as a photograph in her first solo show, 112 Greene Street, 1974",L:10,F:[17,14]},
-  88:{a:"Mary Miss",t:"Untitled",tx:"(Battery Park landfill)",d:"1973",m:"Photograph",s:"Size to confirm",cr:"Lender to confirm",note:"New, loan to request. Five plank walls, each 5 ft 6 in. × 12 ft, set 50 ft apart on the landfill that became Battery Park City, circles cut through them",L:10,F:[17,14]},
-  89:{a:"Mierle Laderman Ukeles",t:"Washing/Tracks/Maintenance: Outside",d:"1973",m:"Photographs",s:"Size to confirm",cr:"Lender to confirm",note:"New, loan to request. Performed at the Wadsworth Atheneum, Hartford, July 23, 1973",L:16,F:[22,18]},
-  90:{a:"Trisha Brown",t:"Roof Piece",tx:"(photograph by Babette Mangolte)",d:"1973",m:"Gelatin silver print",s:"Size to confirm",cr:"Photograph © Babette Mangolte; lender to confirm",note:"New, loan to request. Restaged June 24, 1973, on the roofs from 420 West Broadway to 35 White Street; Mangolte photographed the performance of July 1",L:20,F:[26,22]},
+  88:{a:"Mary Miss",t:"Untitled",tx:"(Battery Park landfill)",d:"1973",m:"Photograph",s:"Size to confirm",cr:"Lender to confirm",note:"New, loan to request. Five plank walls, each 5 ft 6 in. × 12 ft, set 50 ft apart on the landfill that became Battery Park City, circles cut through them",L:10,F:[17,14],views:[{cap:"The walls"},{img:"88-2",cap:"From above"}]},
+  /* cut 2026-12-10, his decision */
+  89:{cut:1,a:"Mierle Laderman Ukeles",t:"Washing/Tracks/Maintenance: Outside",d:"1973",m:"Photographs",s:"Size to confirm",cr:"Lender to confirm",note:"New, loan to request. Performed at the Wadsworth Atheneum, Hartford, July 23, 1973",L:16,F:[22,18]},
+  90:{a:"Trisha Brown",t:"Roof Piece",tx:"(photograph by Babette Mangolte)",d:"1973",m:"Gelatin silver print",s:"Size to confirm",cr:"Photograph © Babette Mangolte; lender to confirm",note:"New, loan to request. Restaged June 24, 1973, on the roofs from 420 West Broadway to 35 White Street; Mangolte photographed the performance of July 1. Under the portico, on the gallery's east wall, facing the courtyard",L:48,F:[54,41]},
   "p-almarcegui":{prop:1,a:"Lara Almarcegui",t:"Proposal three: new commission",lk:"Proposal three: new commission by Lara Almarcegui",m:"The construction materials of room 102, in heaps",s:"Dimensions variable",note:"Working option, after her Construction Rubble of Secession’s Main Hall (2010) and of TENT’s Central Space (2011): the quantities of each material the room is built from, worked out from the Benton’s drawings, laid on its floor in heaps. The way from 103 to reception stays clear along the east side",scene:"almarcegui",W:40,H:28},
   "p-secession":{prop:1,prec:1,a:"Lara Almarcegui",t:"Construction Rubble of Secession’s Main Hall",d:"2010",m:"Brick, terrazzo, plaster and other building materials",s:"Dimensions variable",cr:"Secession, Vienna",W:40,H:28},
   "p-whiteread":{prop:1,prec:1,a:"Rachel Whiteread",t:"House",d:"1993",m:"Concrete",s:"Dimensions variable",cr:"Commissioned by Artangel. 193 Grove Road, London; demolished January 11, 1994",W:40,H:28},
@@ -396,12 +399,11 @@ function L105E(){ // 31 ft 6 in.: Baltz's four tract houses, then the reading re
   const ks=[36,37,38,39];
   return run([[rowW(ks,6),x=>row(ks,{x0:x,gap:6,cy:60,grp:"baltz"})],
     [20,x=>[{k:79,kind:"rest",x,b:30,w:6,h:9,grp:"reading",gh:"Reading copies, left to right"},{k:80,kind:"rest",x:x+13,b:30,w:7,h:9,grp:"reading"}]]],189);}
-function L104(){ // 30'4", read east to west: left to right facing south. Window Blow-Out; Asher's drawing beside its photograph; Ukeles washing the Wadsworth's steps;
+function L104(){ // 30'4", read east to west: left to right facing south. Window Blow-Out; Asher's drawing beside its photograph;
   // then the waterfront: Matta-Clark's three Day's End prints, Miss's walls on the Battery Park landfill, Hammons's drawing beside his two photographs
   const W=k=>osz(k)[0],pg=4,sw=W(60),day=W(17)+W(19)+W(18)+2*pg,[,h60]=osz(60),[,h61]=osz(61),top=60+(h60+h61+pg)/2;
   return run([[W(56),x=>[at(56,x+W(56)/2,60)]],
     [W(57)+pg+W(58),x=>[at(57,x+W(57)/2,60,{grp:"asher"}),at(58,x+W(57)+pg+W(58)/2,60,{grp:"asher"})]],
-    [W(89),x=>[at(89,x+W(89)/2,60)]],
     [day,x=>row([17,19,18],{x0:x,gap:pg,cy:60,grp:"dayend"})],
     [W(88),x=>[at(88,x+W(88)/2,60)]],
     [W(59)+pg+sw,x=>[at(59,x+W(59)/2,60,{grp:"hammons",go:0}),at(61,x+W(59)+pg+sw/2,top-h61/2,{grp:"hammons",go:1}),
@@ -457,10 +459,10 @@ const VIEWS=[
 const ROOMS={
   "106":["Splitting","In 1974 Matta-Clark sawed a house in Englewood, New Jersey, in two. It belonged to his dealers, Holly and Horace Solomon, and was due to be demolished. The cut survives as photographs, four corners of the roof, and the books on the table. Earlier that year the group had shown its own photographs, unsigned, at 112 Greene Street: they hang on the north wall."],
   "105":["Lots","The cut becomes paperwork: slivers of land bought at auction, a survey, a tract, a lease. The artists were part of this story too. Their lofts were the first stage of SoHo’s conversion into what it is now, and the books on the rest by the east wall tell that side."],
-  "104":["Blow-Out","Ways of opening an institution to what is outside it: a seminar room’s windows shot out over photographs of the South Bronx; Michael Asher’s 1970 project in this college’s own gallery, open to the street day and night; Mierle Laderman Ukeles washing a museum’s steps in 1973. Then the waterfront: a pier on the Hudson cut open in 1975, Mary Miss’s walls on the new landfill downtown two years before, and the pier’s return as an outline in 2021."],
+  "104":["Blow-Out","Three ways of opening an institution to what is outside it: a seminar room’s windows shot out over photographs of the South Bronx; Michael Asher’s 1970 project in this college’s own gallery, open to the street day and night; a pier on the Hudson cut open in 1975, and its return as an outline in 2021. Beside the pier, Mary Miss’s five walls on the new landfill downtown, 1973, each cut through with a circle."],
   "103":["Mental Aerobics","Tina Girouard’s name for the group’s meetings. Eight artists showed together once, in March 1974, at 112 Greene Street, a block from FOOD, the restaurant some of them ran. Here each is met through what they made: glass that has to be walked around, timber laid on the floor, a sphere of cement, cloth hung from the ceiling, sleep in public places, two arcs of plywood. Alice Aycock, who showed beside them at 112 Greene Street in 1973 and alone there a month after their show, adds a maze and a low building half sunk in the ground. On the way out, Adrian Blackwell’s photographs of thirteen artists’ live-work spaces in Toronto, emptied on one day in 2000."],
-  "102":["Passage","The exhibition ends inside a boundary. Three proposals for the room: a building in cloth, its doors, switches and radiator sewn at full size, crossing it on the diagonal; the room filled to waist height with oil; or the room’s own walls, floor and ceiling, reckoned as material and piled on its floor. The visitor walks through and out to reception."],
-  "Courtyard":["Public","Shared space, now, at the Benton: a structure to sit, eat and meet in, open without a ticket. The exhibition’s meal and its reading group happen here. Under the portico, Trisha Brown’s dancers in 1973, one to a roof across seven blocks of SoHo."],
+  "102":["Passage","The exhibition ends inside a boundary, in one of three proposals for the room: a building in cloth, its doors, switches and radiator sewn at full size, crossing it on the diagonal; the room filled to waist height with oil; or the room’s own walls, floor and ceiling, reckoned as material and heaped on its floor. The visitor walks through and out to reception."],
+  "Courtyard":["Public","Shared space, now, at the Benton: a structure to sit, eat and meet in, open without a ticket. The exhibition’s meal and its reading group happen here. Under the portico hangs Babette Mangolte’s photograph of Trisha Brown’s Roof Piece, 1973: a dancer on each roof across seven blocks of SoHo, passing a movement from one to the next over the lines between buildings."],
   "133":["Open House","Two films in a cycle: the house split in two, and a dumpster on Greene Street made into a room."]
 };
 function roomNotes(){VIEWS.forEach(v=>{if(v.note)return;const r=ROOMS[v.id==="patio"?"Courtyard":v.id==="pavilion"?"133":v.id.split("-")[0]];
@@ -1401,6 +1403,9 @@ function drawCourt(w){
     return lines;
   }
   const lines=geometry();
+  // Roof Piece: the frame 54 × 41 in., the photograph 48 × 35 in. inside it, centred 5 ft up; seen from the court, south is on the left
+  const RX=X(557)+F(3.5),RZ=Z(327.7),rect=(w,h)=>[[RX,5+h/2,RZ+w/2],[RX,5+h/2,RZ-w/2],[RX,5-h/2,RZ-w/2],[RX,5-h/2,RZ+w/2]];
+  const RP=rect(4.5,41/12),RPI=(r=>[r[0],r[1],r[3]])(rect(4,35/12)),rpImg=new Image();rpImg.src="img/90.jpg";
   /* the proposed commission, after Blackwell's Model for a Public Space [knot] (2010): plywood bleachers
      wound into a spiral that fills the open court. It starts at the ground on the outside, climbs as it
      turns inward, and passes over its own first turn, so every seat faces the centre and one another. */
@@ -1425,6 +1430,12 @@ function drawCourt(w){
     // the proposed commission: the spiral of bleachers
     for(const [al,pl] of knot){g.strokeStyle=`rgba(0,0,0,${al})`;g.lineWidth=al===1?1.2:.7;g.beginPath();
       pl.forEach((q,i)=>{const u=proj(q);i?g.lineTo(u[0],u[1]):g.moveTo(u[0],u[1]);});g.stroke();}
+    // under the portico, on the gallery's east wall: Mangolte's photograph of Roof Piece, framed, facing the court
+    {const [tl,tr,br,bl]=RP.map(proj);
+      const front=(tr[0]-tl[0])*(bl[1]-tl[1])-(tr[1]-tl[1])*(bl[0]-tl[0])>0; // the picture shows only from the court side
+      if(front&&rpImg.complete&&rpImg.naturalWidth){const iw=rpImg.naturalWidth,ih=rpImg.naturalHeight,[a,b,c]=RPI.map(proj);
+        g.save();g.setTransform(dpr*(b[0]-a[0])/iw,dpr*(b[1]-a[1])/iw,dpr*(c[0]-a[0])/ih,dpr*(c[1]-a[1])/ih,dpr*a[0],dpr*a[1]);g.drawImage(rpImg,0,0);g.restore();}
+      g.strokeStyle="rgba(0,0,0,1)";g.lineWidth=1;g.beginPath();g.moveTo(tl[0],tl[1]);[tr,br,bl,tl].forEach(p=>g.lineTo(p[0],p[1]));g.stroke();}
     raf=requestAnimationFrame(frame);
   }
   cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch};auto=false;cv.setPointerCapture(e.pointerId);});
@@ -1476,7 +1487,7 @@ function openObject(k){
 /* the checklist, room by room */
 const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const GROUPS=[["106",[1,82,...R(4,13),70,71,14,2,3,15,69,23,24,25,26]],["105",[28,27,32,29,34,33,31,30,35,42,40,"41a","41c",36,37,38,39,79,80]],
-  ["104",[56,57,58,89,17,19,18,88,59,60,61]],["103",[83,86,87,76,77,85,64,"64b",62,63,72,73,"p-girouard","p-contact",74,75,"p-notebook",...R(43,55)]],["102",["p-suh",65,"p-almarcegui","p-secession","p-whiteread","p-bonvicini"]],["133",[67,68]],["Courtyard",["p-blackwell",90,"p-isonomia"]]];
+  ["104",[56,57,58,17,19,18,88,59,60,61]],["103",[83,86,87,76,77,85,64,"64b",62,63,72,73,"p-girouard","p-contact",74,75,"p-notebook",...R(43,55)]],["102",["p-suh",65,"p-almarcegui","p-secession","p-whiteread","p-bonvicini"]],["133",[67,68]],["Courtyard",["p-blackwell",90,"p-isonomia"]]];
 function openList(){
   stop();current=null;picks=[];tombstone(null);prevView="checklist";lastKey=null;
   body.innerHTML=GROUPS.map(([g,ks])=>`<section class="grp"><h2>${g}${ROOMS[g]?", "+esc(ROOMS[g][0]):""}</h2><div class="list">${ks.map(k=>{const c=C[k];
